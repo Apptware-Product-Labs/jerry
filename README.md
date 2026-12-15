@@ -6,6 +6,8 @@
 
 > Early builds for QA teams and pilots, from Apptware Product Labs. Expect rough edges and tell us about them.
 
+> **Veriq is becoming Jerry**, named after a golden retriever who is also the new icon. From alpha.6 the app is called Jerry and installs over Veriq, keeping your projects and vault. alpha.5 below is still called Veriq.
+
 ## See it in action
 
 **Tell it what to test.** Describe a flow in plain words, paste a ticket, or start from a command.
