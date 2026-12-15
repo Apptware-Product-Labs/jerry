@@ -1,6 +1,6 @@
-# Veriq pilot: what to test and how
+# Jerry pilot: what to test and how
 
-Thank you for piloting Veriq. For the next two weeks, please use it on **your own web app**, on real tickets, next to the way you test today. We want to know where it saves you time, where it gets things wrong, and what stops you from using it every day.
+Thank you for piloting Jerry. For the next two weeks, please use it on **your own web app**, on real tickets, next to the way you test today. We want to know where it saves you time, where it gets things wrong, and what stops you from using it every day.
 
 Install and set up first: see the [download page](README.md) and the [getting-started guide](GUIDE.md) (about 15 minutes in all).
 
@@ -9,7 +9,7 @@ Install and set up first: see the [download page](README.md) and the [getting-st
 - [ ] **A test environment** of your app (staging, QA or local) that you're allowed to test. Not production.
 - [ ] **Test accounts** for it: at least one normal user, and an admin if your app has one.
 - [ ] **2–3 real tickets** that are ready for QA, with acceptance criteria. Small to medium ones are best to start.
-- [ ] **A test project in your tracker** (Jira, Linear or GitHub) where filing a test bug is harmless. Veriq never files anything without you clicking **File**, but use a sandbox project for the first tries anyway.
+- [ ] **A test project in your tracker** (Jira, Linear or GitHub) where filing a test bug is harmless. Jerry never files anything without you clicking **File**, but use a sandbox project for the first tries anyway.
 - [ ] **An AI account**: a Claude or ChatGPT subscription, or an API key.
 
 **Ground rules**
@@ -23,7 +23,7 @@ Do them roughly in this order. Each takes 15–45 minutes. After each one, note 
 
 ### 1. Set up your project (15 min)
 
-1. **+ next to Projects:** create a project for your app, with the URL of each environment (for example Local, Staging). Tick **production** on any production URL; Veriq then refuses saved secrets there.
+1. **+ next to Projects:** create a project for your app, with the URL of each environment (for example Local, Staging). Tick **production** on any production URL; Jerry then refuses saved secrets there.
 2. **Vault → Add credential:** add your test accounts (sign-in, API key or OAuth client), each for the environments it works on.
 3. **Connections:** connect your tracker (Jira, Linear or GitHub), pointed at the sandbox project.
 
@@ -122,7 +122,7 @@ You don't need commands: describing what to test in plain words works too.
 - **At once, please:** any password or key that appears where it shouldn't (chat, report, logs, ticket), and any action the agent took without asking that it should have asked about.
 - **At the end of the pilot:**
   1. Which mission saved you the most time? Which was a waste of time?
-  2. On a scale of 1–10, how likely are you to keep using Veriq on real tickets? Why?
+  2. On a scale of 1–10, how likely are you to keep using Jerry on real tickets? Why?
   3. What's the one thing that would make you use it every day?
   4. What would stop your team from adopting it (security, cost, setup, trust in the results…)?
 

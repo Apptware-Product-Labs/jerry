@@ -1,10 +1,8 @@
 {
-  "version": "1.0.0-alpha.5",
-  "url": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.5",
-  "notes": "Third build for QA and pilots: share projects through Git, run collections in CI, ticket templates, problem reports.",
+  "version": "1.0.0-alpha.7",
+  "url": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.7",
+  "notes": "The Jerry logo. Mac only for now: Windows and Linux builds follow.",
   "files": {
-    "mac": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-arm64.dmg",
-    "win": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe",
-    "linux": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-x86_64.AppImage"
+    "mac": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.7/Jerry-1.0.0-alpha.7-arm64.dmg"
   }
 }

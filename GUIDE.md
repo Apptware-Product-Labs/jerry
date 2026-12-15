@@ -1,10 +1,10 @@
-# Getting started with Veriq
+# Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.5**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.7**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.5`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.7`). Alpha.7 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` (still called Veriq) until Jerry follows:
 
 | Computer | File |
 |---|---|
@@ -14,52 +14,64 @@ Download the file for your computer from the release page (Releases, `v1.0.0-alp
 
 The builds are **not signed** yet, so each OS warns you the first time:
 
-- **macOS:** open the `.dmg` and drag Veriq to Applications. If macOS says the app "is damaged" or "can't be opened", run this once in Terminal, then open it again:
+- **macOS:** open the `.dmg` and drag Jerry to Applications. If macOS says the app "is damaged" or "can't be opened", run this once in Terminal, then open it again:
 
   ```bash
-  xattr -dr com.apple.quarantine /Applications/Veriq.app
+  xattr -dr com.apple.quarantine /Applications/Jerry.app
   ```
 
-  Or, without Terminal: try to open Veriq once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the message about Veriq.
+  Or, without Terminal: try to open Jerry once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to the message about Jerry.
 
-- **Windows:** run the `.exe` installer. If SmartScreen says "Windows protected your PC", click **More info**, then **Run anyway**, and follow the installer's steps (you can choose the folder). Veriq then appears in the Start menu.
-- **Linux:** make the AppImage executable (`chmod +x Veriq-*.AppImage`) and run it, or install the `.deb` with `sudo apt install ./Veriq-*.deb`.
+- **Windows:** run the `.exe` installer. If SmartScreen says "Windows protected your PC", click **More info**, then **Run anyway**, and follow the installer's steps (you can choose the folder). Jerry then appears in the Start menu.
+- **Linux:** make the AppImage executable (`chmod +x Jerry-*.AppImage`) and run it, or install the `.deb` with `sudo apt install ./Jerry-*.deb`.
 
 Intel Macs are not built yet.
 
+**Coming from Veriq?** Jerry is the new name for Veriq. Install Jerry the same way: your projects, test cases and vault carry over. On a Mac, delete the old **Veriq** app from Applications afterwards. If macOS asks whether Jerry may use "Veriq Safe Storage" in your keychain, click **Always Allow** (it holds the key that encrypts your vault). Desktop app testing needs Screen Recording granted to Jerry again.
+
 ## Set up (5 minutes)
 
-1. **Connect an AI account** in Settings → Accounts. Sign in with Claude Code or Codex (Veriq opens the sign-in for you), or add an API key, or an agent CLI you already use.
-2. **Create a project** for the app you test: its name and the URL of each environment (local, staging…). Mark production URLs as production: Veriq then refuses saved secrets there unless you allow them.
+1. **Connect an AI account** in Settings → Accounts. Sign in with Claude Code or Codex (Jerry opens the sign-in for you), or add an API key, or an agent CLI you already use.
+2. **Create a project** for the app you test: its name and the URL of each environment (local, staging…). Mark production URLs as production: Jerry then refuses saved secrets there unless you allow them.
 3. **Save test accounts in the Vault**: sign-ins, API keys, OAuth clients and test databases. The agent uses them without ever seeing the values. You can also skip this: the agent asks on a card when it needs an account.
 
-Use test accounts and test data only. Don't point Veriq at production data you aren't allowed to use with an AI service: what the agent reads on the page goes to the AI provider you chose.
+Use test accounts and test data only. Don't point Jerry at production data you aren't allowed to use with an AI service: what the agent reads on the page goes to the AI provider you chose.
 
 ## Things to try
 
 - **Test a ticket:** paste a ticket or connect Jira/Linear, then type `/qa` and the ticket key or text in a new session. The agent investigates, proposes a plan for your OK, runs it and records checks and bugs.
 - **Explore a flow:** "Sign in as a customer, buy the cheapest item and check the receipt". Watch the live view, and use **Take control** to step in.
 - **Quality:** `/a11y`, `/visual`, `/perf`, `/security`, `/ai` on any page.
-- **Automate:** after a session, **Automate** turns its steps into a Playwright test Veriq runs to prove it. A failed run keeps a trace you can open.
+- **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** save checks as test cases, group them in collections and run them again in parallel.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.7:
+
+- **The Jerry logo:** the word Jerry with a gold, dog-eared J. It is the app icon on macOS, Windows and Linux, and on the phone companion.
+
+New in alpha.6:
+
+- **Veriq is now Jerry**, with a new icon. It installs over Veriq and keeps your projects, test cases and vault (see "Coming from Veriq?" above).
+- **Update check:** Jerry looks for a newer build after it starts and once a day, and **Help → Check for Updates…** checks on demand. It tells you and opens the download; nothing installs by itself.
+- **Help menu:** links to this guide and to the downloads page.
 
 New in alpha.5:
 
 - **Share a project through Git:** project menu → **Save to folder…** (your app's repository, say). Test cases, collections, environments and templates become plain files with no secrets; while linked, edits flow both ways, and the project menu commits, pulls, pushes and switches branches, with the changes described in words.
 - **Run collections in CI without the AI:** `veriq-run` runs a collection's API tests and the cases with a kept Playwright test, headless, with JUnit output.
-- **Something went wrong?** Help → Save a Problem Report… writes a file with your version, system and recent errors (no secrets). Send it to us with what you were doing. Help → Check for Updates… tells you when a newer build is out.
+- **Something went wrong?** Help → Save a Problem Report… writes a file with your version, system and recent errors (no secrets). Send it to us with what you were doing.
 - **Ticket templates:** Templates → Tickets. Bugs you file and the QA review you post on a ticket read like a GitHub, Jira or Linear issue; customise the headings and sections, and pick a template in the File ticket and comment dialogs.
 - **Copy on AI replies:** a Copy button under each reply copies it as Markdown.
 
 New in alpha.4, from your feedback:
 
-- **Vault values per environment:** one entry holds its username, password or key for each environment; Veriq picks the right one for the page or run.
+- **Vault values per environment:** one entry holds its username, password or key for each environment; Jerry picks the right one for the page or run.
 - **Several users in one session:** "the admin approves what the customer ordered". The agent opens a private browser per user, and the live view has a tab per user.
 - **Collections:** drag cases onto a collection, reorder them, use folders, and export a collection as Markdown, CSV, Excel or a Playwright spec.
 - **Report templates:** Report templates in the sidebar. Give the agent a report your team already uses and it drafts a template for you to review; exports can include video clips of the steps before each bug.
 - **Editable tickets:** filing a bug opens the ticket as it will be filed, to edit and choose attachments (video for Jira and Linear). After testing a ticket, Report → "Comment on KEY…" posts a QA comment with proof.
-- **API tests:** Test cases → Import API tests (OpenAPI, Swagger, Postman), or Report → "Save API calls as tests" in a session. Veriq runs them itself, many at once, with no AI.
+- **API tests:** Test cases → Import API tests (OpenAPI, Swagger, Postman), or Report → "Save API calls as tests" in a session. Jerry runs them itself, many at once, with no AI.
 
 ## What we want to hear
 
@@ -77,7 +89,7 @@ Especially:
 4. Did any secret show up where it shouldn't (transcript, report, logs, trace)? Report that at once.
 5. What would make you use it on your next ticket instead of testing by hand?
 
-Send feedback to your contact at Apptware. If something broke, add the file from **Help → Save a Problem Report…**.
+Send feedback to the Jerry channel. If something broke, add the file from **Help → Save a Problem Report…**.
 
 ## Known limits in this build
 
