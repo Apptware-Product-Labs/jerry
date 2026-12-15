@@ -37,7 +37,7 @@ Use test accounts and test data only. Don't point Veriq at production data you a
 
 ## Things to try
 
-- **Test a ticket:** paste a ticket or connect Jira/Linear, then type `/task` in a new session. The agent investigates, proposes a plan for your OK, runs it and records checks and bugs.
+- **Test a ticket:** paste a ticket or connect Jira/Linear, then type `/qa` and the ticket key or text in a new session. The agent investigates, proposes a plan for your OK, runs it and records checks and bugs.
 - **Explore a flow:** "Sign in as a customer, buy the cheapest item and check the receipt". Watch the live view, and use **Take control** to step in.
 - **Quality:** `/a11y`, `/visual`, `/perf`, `/security`, `/ai` on any page.
 - **Automate:** after a session, **Automate** turns its steps into a Playwright test Veriq runs to prove it. A failed run keeps a trace you can open.
@@ -46,7 +46,7 @@ Use test accounts and test data only. Don't point Veriq at production data you a
 
 New in alpha.5:
 
-- **Share a project through Git:** project menu → Save to a folder (your app's repository, say). Test cases, collections, environments and templates become plain files with no secrets; while linked, edits flow both ways, and the project menu commits, pulls, pushes and switches branches, with the changes described in words.
+- **Share a project through Git:** project menu → **Save to folder…** (your app's repository, say). Test cases, collections, environments and templates become plain files with no secrets; while linked, edits flow both ways, and the project menu commits, pulls, pushes and switches branches, with the changes described in words.
 - **Run collections in CI without the AI:** `veriq-run` runs a collection's API tests and the cases with a kept Playwright test, headless, with JUnit output.
 - **Something went wrong?** Help → Save a Problem Report… writes a file with your version, system and recent errors (no secrets). Send it to us with what you were doing. Help → Check for Updates… tells you when a newer build is out.
 - **Ticket templates:** Templates → Tickets. Bugs you file and the QA review you post on a ticket read like a GitHub, Jira or Linear issue; customise the headings and sections, and pick a template in the File ticket and comment dialogs.

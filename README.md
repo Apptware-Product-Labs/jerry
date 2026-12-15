@@ -1,8 +1,42 @@
+<img src="images/icon.png" width="80" alt="">
+
 # Veriq
 
 **The AI QA desktop app.** Give Veriq a ticket or a flow to check: an AI agent tests your web app in a real browser while you watch, records each check with evidence, files bugs to Jira, GitHub or Linear when you say so, and writes the QA report. Your saved tests then run again without the AI.
 
 > Early builds for QA teams and pilots, from Apptware Product Labs. Expect rough edges and tell us about them.
+
+## See it in action
+
+**Tell it what to test.** Describe a flow in plain words, paste a ticket, or start from a command.
+
+![Starting a test session](images/00-new-session.png)
+
+**It tests in a real browser and shows its evidence.** Each check is passed, failed or blocked, with screenshots; here it verified ticket SHOP-12 on a demo shop and found five failures.
+
+![A finished session: findings on the left, checks with evidence on the right](images/01-session-checks.png)
+
+**Every step can be replayed**, and exported as a video.
+
+![Replaying a session](images/02-replay.png)
+
+**Bugs come with steps and evidence**, ready to file to Jira, GitHub or Linear when you click File.
+
+![The bug list](images/03-bugs.png)
+
+**Saved tests run again without the AI**, alone or as collections, and can become Playwright tests.
+
+![Test cases and collections](images/04-test-cases.png)
+
+**Tickets read the way your tracker expects**, from a template you can change, with a live preview.
+
+![Editing a ticket template](images/05-ticket-template.png)
+
+**Secrets stay in the Vault.** The agent uses test accounts and keys without ever seeing them.
+
+![The vault](images/06-vault.png)
+
+Screenshots from Veriq 1.0.0-alpha.5 testing a demo shop.
 
 ## Download
 
@@ -43,6 +77,10 @@ These builds are **not signed yet**, so your computer warns you the first time. 
 - **An AI account.** Sign in with a Claude or ChatGPT subscription (Veriq opens the sign-in for you), or add an API key. Without one, saved API tests and Playwright tests still run, but the agent doesn't.
 - **Test accounts and test data only.** What the agent reads on the page goes to the AI provider you choose.
 - Testing native desktop apps works on Mac only; web testing works everywhere.
+
+## Piloting Veriq?
+
+Follow **[the pilot guide](PILOT.md)**: a checklist to start, seven short missions on your own app (verify a ticket, hunt for bugs, file a ticket, save and rerun tests, quality checks, the report), and the questions we'd like answered after each.
 
 ## Set up and try it
 
