@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerry, the AI QA desktop app</title>
+<meta name="description" content="Jerry is a desktop app where an AI agent tests your web app in a real browser and brings back every check with its evidence. Free alpha for Mac.">
+<meta property="og:title" content="Jerry, the AI QA desktop app">
+<meta property="og:description" content="Tell Jerry what to test. An AI agent checks it in a real browser and brings back every check with its evidence. Free alpha for Mac.">
+<meta property="og:image" content="img/01-session-checks.jpg">
+<link rel="icon" href="img/jerry-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="hero" aria-labelledby="hero-title">
+  <div class="hero__field hero__field--top">
+    <p class="hero__title" id="hero-title"><span class="line"><span>Go fetch</span></span><span class="line"><span>the bugs</span></span></p>
+  </div>
+  <div class="hero__field hero__field--bottom" aria-hidden="true">
+    <p class="hero__title"><span class="line"><span>Go fetch</span></span><span class="line"><span>the bugs</span></span></p>
+  </div>
+  <a class="hero__brand" href="./" aria-label="Jerry, home"><img src="img/jerry-wordmark-dark.svg" alt="Jerry" width="132" height="50"></a>
+  <a class="button hero__action" href="#download">Download for Mac</a>
+  <p class="hero__lead">Jerry is a desktop app where an AI agent tests your web app in a real browser and brings back every check with its evidence. Free alpha for Mac.</p>
+</header>
+
+<main>
+
+<section class="try" aria-labelledby="try-title">
+  <h2 class="visually-hidden" id="try-title">Try it: say what to test</h2>
+  <div class="try__line" data-ui>
+    <label class="visually-hidden" for="ask">What should Jerry test?</label>
+    <input id="ask" class="try__input" type="text" value="check the coupon at checkout" spellcheck="false" autocomplete="off">
+  </div>
+  <div class="try__answer" data-ui aria-live="polite">
+    <p class="try__note">What Jerry brings back, in this example:</p>
+    <ol class="checks" id="checks">
+      <li class="check check--pass"><span class="check__state">Passed</span><span class="check__text">Coupon SAVE10 takes 10% off the subtotal</span></li>
+      <li class="check check--fail"><span class="check__state">Failed</span><span class="check__text">The total keeps the discount after the coupon is removed</span></li>
+      <li class="check check--block"><span class="check__state">Blocked</span><span class="check__text">Expired coupon message: no expired coupon in the test data</span></li>
+    </ol>
+    <p class="try__foot">In the app each check carries its screenshots, and you decide which failures become bugs.</p>
+  </div>
+  <div class="try__examples">
+    <button type="button" data-ask="verify ticket SHOP-12">verify ticket SHOP-12</button>
+    <button type="button" data-ask="sign up with a new account">sign up with a new account</button>
+    <button type="button" data-ask="search for a mug">search for a mug</button>
+  </div>
+</section>
+
+<section class="flow" aria-labelledby="flow-title">
+  <h2 class="flow__title reveal" id="flow-title">Throw, fetch, keep</h2>
+  <div class="flow__step">
+    <p class="flow__say reveal">First, say what to test, in plain words or with a ticket.</p>
+    <div class="flow__call reveal" data-ui><span class="flow__prompt">Verify SHOP-12: two Trail Mugs should total $36 at checkout, and the order should go through.</span></div>
+    <figure class="flow__back reveal"><img src="img/01-session-checks.jpg" alt="A finished session in Jerry: findings on the left, each check passed, failed or blocked with screenshots on the right" width="1600" height="900" loading="lazy"></figure>
+  </div>
+  <div class="flow__step">
+    <p class="flow__say reveal">Then file only what is real, to Jira, GitHub or Linear.</p>
+    <div class="flow__call reveal" data-ui><span class="flow__chip">File</span><span class="flow__prompt">Cart total is $40 for two Trail Mugs, expected $36</span></div>
+    <figure class="flow__back reveal"><img src="img/03-bugs.jpg" alt="Jerry's bug list, each bug with steps to reproduce and evidence" width="1600" height="900" loading="lazy"></figure>
+  </div>
+  <div class="flow__step flow__step--wide">
+    <p class="flow__say reveal">Then keep the checks, and run them again without the AI.</p>
+    <div class="flow__call reveal" data-ui><span class="flow__chip">Save as test case</span><span class="flow__prompt">Cart total for 2 Trail Mugs</span></div>
+    <figure class="flow__back reveal"><img src="img/04-test-cases.jpg" alt="Saved test cases and collections in Jerry, ready to run again" width="1600" height="900" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="replay" aria-label="Replay">
+  <figure class="replay__pic reveal"><img src="img/02-replay.jpg" alt="Replaying a test session step by step in Jerry" width="1600" height="900" loading="lazy"></figure>
+  <p class="replay__line reveal">Every step can be replayed later, and exported as a video for whoever has to see it.</p>
+</section>
+
+<section class="bands" aria-label="What Jerry does for you">
+  <div class="band band--gold is-on">
+    <div class="band__words reveal"><p class="band__say">Bugs are filed only when you say.</p><p class="band__then">Jira, GitHub or Linear, with steps and screenshots attached.</p></div>
+    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bugs are filed only when you say" data-ui><span></span></button>
+  </div>
+  <div class="band band--navy">
+    <div class="band__words reveal"><p class="band__say">Saved tests run again without the AI.</p><p class="band__then">A rerun spends no tokens, and collections run in parallel.</p></div>
+    <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Saved tests run again without the AI" data-ui><span></span></button>
+  </div>
+  <div class="band band--mist is-on">
+    <div class="band__words reveal"><p class="band__say">The agent never sees your secrets.</p><p class="band__then">Test accounts and keys stay in the Vault and are filled in for it.</p></div>
+    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="The agent never sees your secrets" data-ui><span></span></button>
+  </div>
+  <div class="band band--ear">
+    <div class="band__words reveal"><p class="band__say">Tickets read the way your team writes them.</p><p class="band__then">Your own template, with a live preview before anything is filed.</p></div>
+    <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Tickets read the way your team writes them" data-ui><span></span></button>
+  </div>
+</section>
+
+<section class="pair" aria-label="The Vault and ticket templates">
+  <figure class="pair__a reveal"><img src="img/06-vault.jpg" alt="Jerry's Vault, holding test accounts and keys the agent uses without seeing them" width="1600" height="900" loading="lazy"><figcaption>The Vault: the agent signs in with test accounts it never reads.</figcaption></figure>
+  <figure class="pair__b reveal"><img src="img/05-ticket-template.jpg" alt="Editing a ticket template in Jerry with a live preview" width="1600" height="900" loading="lazy"><figcaption>A ticket template, previewed as your tracker will show it.</figcaption></figure>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 class="faq__title reveal" id="faq-title">Before you download</h2>
+  <div class="faq__text">
+    <p class="reveal"><b>Is it free?</b> The alpha is. You bring your own AI: sign in with a Claude or ChatGPT subscription, or add an API key.</p>
+    <p class="reveal"><b>Which computers?</b> Jerry 1.0.0-alpha.7 is for Macs with Apple silicon (M1 or later). Windows and Linux builds of Jerry follow; until then the earlier build, alpha.5, still called Veriq, runs there.</p>
+    <p class="reveal"><b>Why does my Mac warn me?</b> The build is not signed yet. Drag Jerry to Applications, then click Open Anyway in System Settings → Privacy &amp; Security, or run the one command in the install notes.</p>
+    <p class="reveal"><b>Where does my data go?</b> Projects, tests and the Vault stay on your computer; there is no Jerry account or cloud. What the agent reads on the page goes to the AI provider you chose, so test with test accounts and test data.</p>
+    <p class="reveal"><b>What can it test?</b> Web apps in a real browser, and APIs. On a Mac it can also drive native desktop apps.</p>
+    <p class="reveal"><b>Does it file bugs by itself?</b> Never. It drafts them with steps and screenshots; you read them and click File.</p>
+    <p class="reveal"><b>Can I keep the tests?</b> Yes. Saved checks run again without the AI, alone or in collections, and can be exported as Playwright tests.</p>
+    <p class="reveal"><b>How do updates work?</b> Jerry looks for a newer build after it starts and once a day, tells you, and opens the download. Nothing installs by itself, and your projects stay.</p>
+    <p class="reveal"><b>Something broke. What do I send?</b> Help → Save a Problem Report… writes a file with your version, system and recent errors, with secrets taken out. Nothing is uploaded; attach it to <a href="https://github.com/Apptware-Product-Labs/veriq-releases/discussions/new?category=general">a post in our Discussions</a> with what you were doing.</p>
+    <p class="reveal"><b>Who makes it?</b> Apptware Product Labs. This is an early build, and your feedback decides what we fix next.</p>
+  </div>
+</section>
+
+<section class="close" id="download" aria-labelledby="close-title">
+  <h2 class="close__title reveal" id="close-title"><span>Throw him</span> <span>a ticket</span></h2>
+  <p class="close__lead reveal">Download the free alpha, test something real this week, and tell us what helped and what got in the way.</p>
+  <a class="button close__action" href="https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.7/Jerry-1.0.0-alpha.7-arm64.dmg">Download for Mac</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__cols">
+    <ul><li>Download</li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.7/Jerry-1.0.0-alpha.7-arm64.dmg">Mac, alpha.7</a></li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.5">Windows and Linux, alpha.5</a></li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases/releases">All builds</a></li></ul>
+    <ul><li>Guides</li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases#install">Install</a></li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases/blob/main/GUIDE.md">Getting started</a></li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases/blob/main/PILOT.md">Pilot missions</a></li></ul>
+    <ul><li>Feedback</li><li><a href="https://github.com/Apptware-Product-Labs/veriq-releases/discussions/new?category=general">Tell us what broke</a></li><li><a href="#faq">Questions</a></li></ul>
+    <ul><li>Apptware Product Labs</li><li>Jerry is named after a golden retriever.</li><li>The dog-eared J is his ear.</li></ul>
+  </div>
+  <div class="foot__mark"><img src="img/jerry-wordmark-dark.svg" alt="Jerry" width="1000" height="376"></div>
+  <p class="foot__legal">© 2026 Apptware. Jerry is an early alpha: use it with test accounts and test data.</p>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

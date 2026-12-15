@@ -103,6 +103,6 @@ Jerry checks for a newer build after it starts and once a day, and **Help → Ch
 
 ## Feedback and problems
 
-Send feedback to your contact at Apptware. If something broke, use **Help → Save a Problem Report…** in Jerry: it writes a file with your version, system and recent errors, with secrets removed, for you to send along with what you were doing. Nothing is uploaded automatically.
+Post feedback, questions and ideas in [Discussions](https://github.com/Apptware-Product-Labs/veriq-releases/discussions), or send it to your contact at Apptware. If something broke, use **Help → Save a Problem Report…** in Jerry: it writes a file with your version, system and recent errors, with secrets removed, to attach to a Discussions post with what you were doing. Nothing is uploaded automatically.
 
 This repository holds only the downloads; Jerry's source code is not here.
