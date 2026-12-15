@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0-alpha.5",
+  "url": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.5",
+  "notes": "Third build for QA and pilots: share projects through Git, run collections in CI, ticket templates, problem reports.",
+  "files": {
+    "mac": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-arm64.dmg",
+    "win": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe",
+    "linux": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-x86_64.AppImage"
+  }
+}
