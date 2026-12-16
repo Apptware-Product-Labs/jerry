@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.9**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.10**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.9`). Alpha.9 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.10`). Alpha.10 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,10 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** save checks as test cases, group them in collections and run them again in parallel.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.10:
+
+- **A much smaller download:** about 100 MB instead of 340 MB. The AI engine you use (Claude Code or Codex) downloads the first time Jerry needs it, once, with a progress bar at the bottom left. It takes under a minute on a normal connection. If you're already signed in to Claude Code or Codex on this Mac, it starts as soon as Jerry opens.
 
 New in alpha.9:
 
