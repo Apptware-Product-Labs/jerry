@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-alpha.7",
-  "url": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.7",
-  "notes": "The Jerry logo. Mac only for now: Windows and Linux builds follow.",
+  "version": "1.0.0-alpha.8",
+  "url": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.8",
+  "notes": "A clean, cool default theme: Jerry and Jerry Night. Mac only for now: Windows and Linux builds follow.",
   "files": {
-    "mac": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.7/Jerry-1.0.0-alpha.7-arm64.dmg"
+    "mac": "https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.8/Jerry-1.0.0-alpha.8-arm64.dmg"
   }
 }

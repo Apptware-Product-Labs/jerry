@@ -125,16 +125,14 @@ ul, ol { padding: 0; list-style: none; }
 .hero__meta { margin-top: 22px; font-size: 13px; color: rgba(236, 236, 233, 0.5); }
 .hero__meta a, .cta .hero__meta a { color: var(--ink); text-underline-offset: 3px; }
 
-/* The real app, whole, rising in and tilting a little with the pointer. */
-.hero__stage { display: flex; align-items: center; min-width: 0; padding: var(--pad) 0 var(--pad) clamp(16px, 2vw, 32px); perspective: 2000px; perspective-origin: 0% 50%; }
+/* The real app, whole, with Jerry's run playing over it. */
+.hero__stage { display: flex; align-items: center; min-width: 0; padding: var(--pad) 0 var(--pad) clamp(16px, 2vw, 32px); position: relative; perspective: 2000px; perspective-origin: 0% 50%; }
 .hero__app {
   flex: none; width: 128%;
   border-radius: 14px 0 0 14px; overflow: hidden;
   transform-origin: 0% 50%;
   background: #0f1115;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 60px 120px -40px rgba(0, 0, 0, 0.9), 0 20px 40px -20px rgba(0, 0, 0, 0.6);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.6s var(--ease);
 }
 .hero__app img { width: 100%; height: auto; }
 .lights { display: flex; gap: 6px; }
@@ -142,6 +140,30 @@ ul, ol { padding: 0; list-style: none; }
 .lights i:nth-child(2) { background: #febc2e; }
 .lights i:nth-child(3) { background: #28c840; }
 .js .hero__app { animation: app-in 1.2s var(--ease) 0.25s both; }
+/* The live run: a glass card over the window's corner. */
+.live {
+  position: absolute; left: clamp(0px, 1vw, 16px); bottom: clamp(24px, 6%, 64px); z-index: 2;
+  width: min(360px, 70%); padding: 14px 14px 10px;
+  border-radius: 14px; background: rgba(16, 18, 24, 0.78);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  font-size: 13px;
+}
+.live__head { display: flex; align-items: center; gap: 8px; }
+.live__dot { width: 8px; height: 8px; border-radius: 50%; background: #8b9cff; box-shadow: 0 0 0 0 rgba(139, 156, 255, 0.6); animation: ping 1.6s ease-out infinite; }
+.live.is-done .live__dot { background: #4cc38a; animation: none; }
+@keyframes ping { to { box-shadow: 0 0 0 8px rgba(139, 156, 255, 0); } }
+.live__title { flex: 1; font-weight: 500; color: #e8eaf0; }
+.live__count { font: 12px/1 'JetBrains Mono', monospace; color: rgba(232, 234, 240, 0.55); font-variant-numeric: tabular-nums; }
+.live__bar { height: 3px; margin: 10px 0 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.live__bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #3346c4, #8b9cff); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.7s var(--ease); }
+.live__list { position: relative; height: 162px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34px); mask-image: linear-gradient(to bottom, transparent, #000 34px); }
+.live__list li { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 16px 1fr; gap: 2px 8px; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); transition: transform 0.6s var(--ease), opacity 0.6s var(--ease); }
+.live__list li b { font-weight: 500; color: #e8eaf0; line-height: 1.35; }
+.live__list li span { grid-column: 2; font-size: 12px; line-height: 1.35; color: rgba(232, 234, 240, 0.5); }
+.live__list li i { width: 14px; height: 14px; margin-top: 2px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 9px/11px system-ui; text-align: center; font-style: normal; }
+.live__list .pass i { color: #4cc38a; } .live__list .fail i { color: #ff6369; } .live__list .block i { color: #f5b544; } .live__list .bug i { color: #8b9cff; } .live__list .step i { color: rgba(232, 234, 240, 0.45); border-color: transparent; font-size: 12px; }
+.live__list li.is-new { opacity: 0; transform: translateY(24px); }
 @keyframes app-in { from { opacity: 0; transform: translateY(50px) rotateX(16deg) scale(0.96); } }
 
 /* Statement */
@@ -262,7 +284,7 @@ ul, ol { padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__glow i, .caret, .js .hero__intro > *, .js .hero__app,
+  .hero__glow i, .caret, .js .hero__intro > *, .js .hero__app, .live__dot, .live__list li, .live__bar i,
   .js .tile { opacity: 1; transform: none; transition: none; animation: none !important; }
   .step .type span { background-size: 100% 100%; }
   .step .done { opacity: 1; } .step .run { opacity: 0; } .step .bar i { width: 100%; }
@@ -290,6 +312,8 @@ ul, ol { padding: 0; list-style: none; }
   .hero__icon { width: 60px; height: 60px; margin-bottom: 26px; }
   .hero__stage { padding: 24px 0 24px 16px; }
   .hero__app { width: 150%; }
+  .live { width: 78%; font-size: 12px; padding: 10px 10px 6px; }
+  .live__list { height: 108px; }
   .hero__glow i { filter: blur(50px); }
   .step, .step:last-of-type { grid-column: span 12; }
   .tour__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }

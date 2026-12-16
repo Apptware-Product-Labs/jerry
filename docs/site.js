@@ -17,17 +17,64 @@ tiles.forEach((t) => {
 // Run something only while an element is on screen.
 const whileVisible = (el, on, off) => new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off())).observe(el)
 
-/* ---------- The hero app window tilts a little toward the pointer ---------- */
-const app = $('#hero-app')
-if (!reduce && app && matchMedia('(pointer: fine)').matches) {
-  const heroEl = $('#hero')
-  heroEl.addEventListener('pointermove', (e) => {
-    const r = heroEl.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
-    app.style.setProperty('--ry', `${(x * 5).toFixed(2)}deg`)
-    app.style.setProperty('--rx', `${(-y * 4).toFixed(2)}deg`)
-  })
-  heroEl.addEventListener('pointerleave', () => { app.style.setProperty('--ry', '0deg'); app.style.setProperty('--rx', '0deg') })
+/* ---------- The hero: Jerry's SHOP-12 run plays over the real window ---------- */
+const live = $('#live')
+if (live) {
+  // The real results of the SHOP-12 session in the screenshot.
+  const RUN = [
+    ['step', 'Read ticket SHOP-12', 'Cart totals and quantity rules'],
+    ['step', 'Opened localhost:4173/shop', 'A real Chrome, signed in as the test user'],
+    ['pass', 'S1: 2 × Trail Mug gives Total $25.00', 'One row, Qty 2, $25.00'],
+    ['pass', 'S3: Quantity 1 equals the unit price', '1 × Trail Mug, Total $12.50'],
+    ['fail', 'S4: API total disagrees with /cart', 'API says 12.5, the page says $25.00'],
+    ['bug', 'Bug drafted: API cart total ignores quantity', 'Steps, screenshots and expected result'],
+    ['pass', 'S11: Same mug added twice gives $25.00', 'Two rows, but the total is right'],
+    ['fail', 'S2: Mixed cart is $49.75, API says 20.75', 'Same root cause, no new bug'],
+    ['fail', 'S5: Add to cart accepts quantity 0', 'An empty line reaches the cart'],
+    ['bug', 'Bug drafted: empty quantity is accepted', 'Ready for you to file'],
+    ['block', 'S9: Checkout total', 'Blocked until the cart control is fixed'],
+  ]
+  const ICON = { pass: '✓', fail: '✕', block: '!', bug: '•', step: '→' }
+  const list = $('#live-list'), count = $('#live-count'), title = $('#live-title'), bar = $('#live-bar')
+  const counts = (r) => r[0] !== 'bug' && r[0] !== 'step'
+  const TOTAL = RUN.filter(counts).length
+  let visible = false
+  whileVisible(live, () => (visible = true), () => (visible = false))
+  const wait = async (ms) => { let t = 0; while (t < ms) { await new Promise((r) => setTimeout(r, 100)); if (visible && !document.hidden) t += 100 } }
+  const layout = () => { let y = 0; [...list.children].reverse().forEach((li) => { li.style.transform = `translateY(${-y}px)`; y += li.offsetHeight }) }
+  const add = ([kind, head, note]) => {
+    const li = document.createElement('li')
+    li.className = `${kind} is-new`
+    li.style.transform = 'translateY(110%)'
+    li.innerHTML = `<i>${ICON[kind]}</i><b></b><span></span>`
+    li.querySelector('b').textContent = head
+    li.querySelector('span').textContent = note
+    list.append(li)
+    while (list.children.length > 4) list.firstElementChild.remove()
+    li.getBoundingClientRect()
+    li.classList.remove('is-new')
+    layout()
+  }
+  const setDone = (n) => { count.textContent = `${n} ${n === 1 ? 'check' : 'checks'}`; bar.style.setProperty('--p', n / TOTAL) }
+  if (reduce) {
+    RUN.slice(-3).forEach(add); setDone(TOTAL); live.classList.add('is-done'); title.textContent = 'Done · 2 bugs drafted'
+  } else {
+    ;(async () => {
+      await wait(1800)
+      for (;;) {
+        list.textContent = ''; setDone(0); live.classList.remove('is-done'); title.textContent = 'Jerry is testing SHOP-12'
+        let n = 0
+        for (const r of RUN) {
+          await wait(counts(r) ? 1700 : 1100)
+          add(r)
+          if (counts(r)) setDone(++n)
+        }
+        await wait(900)
+        live.classList.add('is-done'); title.textContent = 'Done · 2 bugs drafted'
+        await wait(4200)
+      }
+    })()
+  }
 }
 
 /* ---------- The steps: their small loops run only while in view ---------- */
