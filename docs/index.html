@@ -46,64 +46,11 @@
       <p class="hero__meta">Free alpha · Macs with Apple silicon · Windows and Linux soon</p>
     </div>
 
-    <!-- The live scene: an agent tests the demo shop in a browser while Jerry records each check. Built in HTML so it stays sharp at any size. -->
-    <figure class="hero__stage" aria-label="Jerry at work: the agent adds two mugs to a shop's cart in a browser while Jerry lists each check as it passes or fails">
-    <div class="scene" id="scene" aria-hidden="true">
-
-      <div class="win browser" id="browser">
-        <div class="win__bar">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="url"><svg viewBox="0 0 12 12"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z"/></svg><span id="url">localhost:4173/shop</span></span>
-          <span class="agent-tag"><i></i>Jerry is driving</span>
-        </div>
-        <div class="shop">
-          <div class="shop__nav"><b>Demo Shop</b><span>Shop</span><span>Cart</span><span>Profile</span><span class="shop__out">Sign out</span></div>
-          <div class="shop__view" id="v-shop">
-            <div class="shop__search"><span>Search products</span><div><i></i><b>Search</b></div></div>
-            <div class="shop__cards">
-              <div class="card"><b>Trail Mug</b><span>$12.50</span><em>Qty</em><div class="qty" id="qty">1</div><div class="btn" id="add">Add to cart</div></div>
-              <div class="card"><b>Field Notebook</b><span>$8.25</span><em>Qty</em><div class="qty">1</div><div class="btn">Add to cart</div></div>
-              <div class="card"><b>Canvas Tote</b><span>$19.00</span><em>Qty</em><div class="qty">1</div><div class="btn">Add to cart</div></div>
-            </div>
-          </div>
-          <div class="shop__view shop__view--cart" id="v-cart">
-            <div class="cart">
-              <b class="cart__title">Your cart</b>
-              <div class="cart__row cart__head"><span>Item</span><span>Qty</span><span>Price</span></div>
-              <div class="cart__row" id="cart-line"><span>Trail Mug</span><span>2</span><span>$25.00</span></div>
-              <div class="cart__total" id="cart-total">Total: $25.00</div>
-              <div class="btn">Checkout</div>
-            </div>
-          </div>
-          <div class="probe" id="probe"></div>
-        </div>
+    <figure class="hero__stage">
+      <div class="hero__app" id="hero-app">
+        <div class="frame__bar"><span class="lights"><i></i><i></i><i></i></span><span class="frame__name">Jerry</span></div>
+        <img src="img/app-checks.webp" alt="Jerry after a test session: the agent's findings beside its checks, 5 passed, 5 failed and 1 blocked, each with screenshots" width="2560" height="1440" fetchpriority="high">
       </div>
-
-      <div class="win jerry" id="jerry">
-        <div class="win__bar">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="jerry__title">/qa SHOP-12</span>
-          <span class="chip"><svg viewBox="0 0 12 12"><path d="M6 1v10M1 6h10M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>Claude · Opus 5.5</span>
-          <span class="cost" id="cost">$0.00</span>
-        </div>
-        <div class="jerry__status"><i class="spin" id="spin"></i><span id="status">Reading SHOP-12</span></div>
-        <div class="jerry__tabs"><span>Live</span><span>Task</span><span class="on">Checks <em id="n-checks">0</em></span><span>Bugs <em class="red" id="n-bugs">0</em></span><span>Replay</span></div>
-        <div class="jerry__counts">
-          <div><b class="ok" id="c-pass">0</b><span>Passed</span></div>
-          <div><b class="bad" id="c-fail">0</b><span>Failed</span></div>
-          <div><b class="wait" id="c-block">0</b><span>Blocked</span></div>
-        </div>
-        <ul class="jerry__checks" id="checks"></ul>
-      </div>
-
-      <div class="cursor" id="cursor"><svg viewBox="0 0 20 20"><path d="M4 2.5v13.2l3.4-3.2 2.3 5 2.4-1.1-2.3-4.9h4.7z"/></svg><span class="cursor__tag">agent</span></div>
-
-      <div class="dock">
-        <span class="dock__app dock__app--jerry"><img src="img/icon.png" alt=""></span>
-        <span class="dock__app dock__app--web"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5M12 3.5C9.4 5.9 8.4 8.7 8.4 12s1 6.1 3.6 8.5"/></svg></span>
-        <span class="dock__app dock__app--doc"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15h6M9.5 18h4"/></svg></span>
-      </div>
-    </div>
     </figure>
   </header>
 
