@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.11**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.12**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.11`). Alpha.11 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.12`). Alpha.12 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,12 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** save checks as test cases, group them in collections and run them again in parallel.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.12:
+
+- **Usage:** a new page in the sidebar shows what each Claude and Codex sign-in has left (session, weekly and monthly limits, with the time until each resets and whether you're using it faster than the window allows), and what Jerry's sessions cost and used, by day, account, project and model.
+- **Cursor as the AI:** under Settings → Providers → Agent CLI, Jerry can use the Cursor CLI (`agent`) with your Cursor sign-in.
+- **Steadier sign-in checks:** with several Claude accounts, Jerry no longer shows a blank "could not read the sign-in status" at startup.
 
 New in alpha.11:
 
