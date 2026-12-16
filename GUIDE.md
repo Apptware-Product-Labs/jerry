@@ -4,7 +4,7 @@ This is an early build (**1.0.0-alpha.7**). Please use it on real testing work a
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.7`). Alpha.7 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` (still called Veriq) until Jerry follows:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.7`). Alpha.7 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
