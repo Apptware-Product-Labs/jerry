@@ -4,7 +4,7 @@ const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
 
 // Tiles rise in once as they enter the view (the first screen rises on load, in CSS).
-const tiles = $$('.tile:not(.hero__intro):not(.hero__stage)')
+const tiles = $$('.tile:not(.hero)')
 const seen = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target) }
 }, { rootMargin: '0px 0px -8% 0px' })
@@ -199,3 +199,57 @@ if (!reduce) {
   addEventListener('scroll', () => requestAnimationFrame(tilt), { passive: true })
   tilt()
 }
+
+/* ---------- The hero's typed line and pointer light ---------- */
+const typed = $('#typed')
+const ASKS = ['verify ticket SHOP-12', 'check the coupon at checkout', 'sign up with a new account', 'test the API behind the cart', 'find what broke in this release']
+if (!reduce && typed) {
+  let a = 0
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+  ;(async () => {
+    await wait(2600)
+    for (;;) {
+      const text = ASKS[a]
+      for (let i = text.length; i >= 0; i--) { typed.textContent = text.slice(0, i); await wait(22) }
+      a = (a + 1) % ASKS.length
+      const next = ASKS[a]
+      await wait(260)
+      for (let i = 1; i <= next.length; i++) { typed.textContent = next.slice(0, i); await wait(42 + Math.random() * 40) }
+      await wait(2600)
+    }
+  })()
+}
+const hero = $('#hero')
+if (!reduce && hero && matchMedia('(pointer: fine)').matches) {
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect()
+    hero.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    hero.style.setProperty('--my', `${e.clientY - r.top}px`)
+  })
+}
+
+/* ---------- FAQ: answers slide open and closed ---------- */
+$$('.faq details').forEach((d) => {
+  const summary = d.querySelector('summary')
+  const body = d.querySelector('p')
+  let anim = null
+  summary.addEventListener('click', (e) => {
+    if (reduce) return
+    e.preventDefault()
+    anim?.cancel()
+    const opening = !d.open || d.classList.contains('is-closing')
+    const from = d.offsetHeight
+    if (opening) { d.classList.remove('is-closing'); d.open = true }
+    const to = opening ? d.offsetHeight : summary.offsetHeight + (d.offsetHeight - d.clientHeight)
+    d.classList.toggle('is-closing', !opening)
+    d.style.overflow = 'hidden'
+    anim = d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 380, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' })
+    body.animate({ opacity: opening ? [0, 1] : [1, 0], transform: opening ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-6px)'] }, { duration: opening ? 380 : 220, easing: 'ease-out', fill: 'both' })
+    anim.onfinish = () => {
+      if (!opening) d.open = false
+      d.classList.remove('is-closing')
+      d.style.overflow = ''
+      anim = null
+    }
+  })
+})
