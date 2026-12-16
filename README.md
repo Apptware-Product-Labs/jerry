@@ -42,11 +42,11 @@ Screenshots of Jerry testing a demo shop.
 
 ## Download
 
-**[Latest build: 1.0.0-alpha.10 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.10)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
+**[Latest build: 1.0.0-alpha.11 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.11)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
 
 | Your computer | Download |
 |---|---|
-| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.10-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.10/Jerry-1.0.0-alpha.10-arm64.dmg) |
+| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.11-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.11/Jerry-1.0.0-alpha.11-arm64.dmg) |
 | Windows 10 or 11, 64-bit | [Windows installer (.exe), alpha.5](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe) (Jerry for Windows is coming) |
 | Linux, 64-bit | [AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-amd64.deb), alpha.5 (Jerry for Linux is coming) |
 

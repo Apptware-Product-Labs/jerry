@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.10**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.11**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.10`). Alpha.10 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.11`). Alpha.11 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,11 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** save checks as test cases, group them in collections and run them again in parallel.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.11:
+
+- **Secrets on a private card:** when a test needs something only you have (a PIN or MPIN, a security answer, an invite code, a test card), Jerry asks on a card in the session instead of in chat. What you type goes straight into the encrypted vault and Jerry fills it in without the AI seeing it. Try a flow that needs a PIN or a second factor you hold.
+- **Sign-in fields right in the card:** with no saved account, type the email and password on the card itself and press **Save securely**.
 
 New in alpha.10:
 

@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-alpha.10",
-  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.10",
-  "notes": "A much smaller download: the AI engine you use downloads the first time Jerry needs it. Mac only for now.",
+  "version": "1.0.0-alpha.11",
+  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.11",
+  "notes": "Jerry asks for PINs and other secrets on a private card, straight into the vault. Mac only for now.",
   "files": {
-    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.10/Jerry-1.0.0-alpha.10-arm64.dmg"
+    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.11/Jerry-1.0.0-alpha.11-arm64.dmg"
   }
 }
