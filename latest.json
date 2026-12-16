@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-alpha.12",
-  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.12",
-  "notes": "A Usage page: what each Claude and Codex sign-in has left, and what your sessions cost. Cursor can be the AI. Mac only for now.",
+  "version": "1.0.0-alpha.13",
+  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.13",
+  "notes": "Cursor connects like Claude: Jerry finds it, installs its CLI and signs it in. Mac only for now.",
   "files": {
-    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.12/Jerry-1.0.0-alpha.12-arm64.dmg"
+    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.13/Jerry-1.0.0-alpha.13-arm64.dmg"
   }
 }

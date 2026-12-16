@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.12**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.13**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.12`). Alpha.12 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.13`). Alpha.13 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,12 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** save checks as test cases, group them in collections and run them again in parallel.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.13:
+
+- **Cursor connects like Claude:** if you have Cursor, it shows under Settings → Providers → Add provider → Found on this Mac. One click installs Cursor's agent CLI if it's missing and opens the Cursor sign-in in your browser. Then pick Cursor in the model menu and run a session; Jerry's QA tools run without extra prompts.
+- **Menus above the live browser:** the ⋯ and viewport menus in the live panel no longer open behind the page.
+- **The real Cursor icon**, readable in dark mode.
 
 New in alpha.12:
 
