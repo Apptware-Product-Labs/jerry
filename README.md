@@ -42,13 +42,13 @@ Screenshots of Jerry testing a demo shop.
 
 ## Download
 
-**[Latest build: 1.0.0-alpha.9 →](https://github.com/Apptware-Product-Labs/veriq-releases/releases/tag/v1.0.0-alpha.9)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/veriq-releases/releases))
+**[Latest build: 1.0.0-alpha.9 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.9)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
 
 | Your computer | Download |
 |---|---|
-| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.9-arm64.dmg](https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.9/Jerry-1.0.0-alpha.9-arm64.dmg) |
-| Windows 10 or 11, 64-bit | [Veriq-1.0.0-alpha.5-win-x64.exe](https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe) (Jerry for Windows is coming) |
-| Linux, 64-bit | [AppImage](https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/veriq-releases/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-amd64.deb), alpha.5 (Jerry for Linux is coming) |
+| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.9-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.9/Jerry-1.0.0-alpha.9-arm64.dmg) |
+| Windows 10 or 11, 64-bit | [Veriq-1.0.0-alpha.5-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe) (Jerry for Windows is coming) |
+| Linux, 64-bit | [AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-amd64.deb), alpha.5 (Jerry for Linux is coming) |
 
 Intel Macs are not built yet.
 
@@ -81,7 +81,7 @@ Install Jerry the same way; your projects, test cases and vault carry over. Then
 - **Mac:** delete the old **Veriq** app from Applications. If macOS asks whether Jerry may use "Veriq Safe Storage" in your keychain, click **Always Allow**: it holds the key that encrypts your vault. Desktop app testing needs Screen Recording granted to Jerry again.
 - **Windows:** the Jerry installer updates Veriq in place. If Veriq still shows in the Start menu afterwards, uninstall it in **Settings → Apps**; your data stays.
 
-alpha.5 and earlier, called Veriq, stay on the [Releases](https://github.com/Apptware-Product-Labs/veriq-releases/releases) page.
+alpha.5 and earlier, called Veriq, stay on the [Releases](https://github.com/Apptware-Product-Labs/jerry/releases) page.
 
 ## Before you start
 
@@ -103,6 +103,6 @@ Jerry checks for a newer build after it starts and once a day, and **Help → Ch
 
 ## Feedback and problems
 
-Post feedback, questions and ideas in [Discussions](https://github.com/Apptware-Product-Labs/veriq-releases/discussions), or send it to your contact at Apptware. If something broke, use **Help → Save a Problem Report…** in Jerry: it writes a file with your version, system and recent errors, with secrets removed, to attach to a Discussions post with what you were doing. Nothing is uploaded automatically.
+Post feedback, questions and ideas in [Discussions](https://github.com/Apptware-Product-Labs/jerry/discussions), or send it to your contact at Apptware. If something broke, use **Help → Save a Problem Report…** in Jerry: it writes a file with your version, system and recent errors, with secrets removed, to attach to a Discussions post with what you were doing. Nothing is uploaded automatically.
 
 This repository holds only the downloads; Jerry's source code is not here.
