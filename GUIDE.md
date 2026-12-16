@@ -27,7 +27,6 @@ The builds are **not signed** yet, so each OS warns you the first time:
 
 Intel Macs are not built yet.
 
-**Coming from Veriq?** Jerry is the new name for Veriq. Install Jerry the same way: your projects, test cases and vault carry over. On a Mac, delete the old **Veriq** app from Applications afterwards. If macOS asks whether Jerry may use "Veriq Safe Storage" in your keychain, click **Always Allow** (it holds the key that encrypts your vault). Desktop app testing needs Screen Recording granted to Jerry again.
 
 ## Set up (5 minutes)
 
@@ -61,14 +60,14 @@ New in alpha.7:
 
 New in alpha.6:
 
-- **Veriq is now Jerry**, with a new icon. It installs over Veriq and keeps your projects, test cases and vault (see "Coming from Veriq?" above).
+- **The name Jerry**, with a new icon.
 - **Update check:** Jerry looks for a newer build after it starts and once a day, and **Help → Check for Updates…** checks on demand. It tells you and opens the download; nothing installs by itself.
 - **Help menu:** links to this guide and to the downloads page.
 
 New in alpha.5:
 
 - **Share a project through Git:** project menu → **Save to folder…** (your app's repository, say). Test cases, collections, environments and templates become plain files with no secrets; while linked, edits flow both ways, and the project menu commits, pulls, pushes and switches branches, with the changes described in words.
-- **Run collections in CI without the AI:** `veriq-run` runs a collection's API tests and the cases with a kept Playwright test, headless, with JUnit output.
+- **Run collections in CI without the AI:** `jerry-run` runs a collection's API tests and the cases with a kept Playwright test, headless, with JUnit output.
 - **Something went wrong?** Help → Save a Problem Report… writes a file with your version, system and recent errors (no secrets). Send it to us with what you were doing.
 - **Ticket templates:** Templates → Tickets. Bugs you file and the QA review you post on a ticket read like a GitHub, Jira or Linear issue; customise the headings and sections, and pick a template in the File ticket and comment dialogs.
 - **Copy on AI replies:** a Copy button under each reply copies it as Markdown.

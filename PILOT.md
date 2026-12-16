@@ -94,7 +94,7 @@ Run each on one important page: `/a11y` (accessibility), `/perf` (speed), `/secu
 ### Optional, for teams
 
 - **Share a project:** project menu → **Save to folder…**, in your app's Git repository. Test cases, collections and templates become files your team can pull; secrets never go in them.
-- **Run in CI:** `veriq-run` runs a collection's API tests and Playwright tests in your pipeline, without the AI. Ask us for the setup.
+- **Run in CI:** `jerry-run` runs a collection's API tests and Playwright tests in your pipeline, without the AI. Ask us for the setup.
 - **Several users at once:** "The admin approves what the customer ordered". The agent opens a separate browser for each user.
 
 ## Commands you can type

@@ -6,7 +6,7 @@
 
 > Early builds for QA teams and pilots, from Apptware Product Labs. Expect rough edges and tell us about them.
 
-> **Jerry was called Veriq** until alpha.5. He is named after a golden retriever: the dog-eared J in the logo is his ear. Jerry installs over Veriq and keeps your projects, test cases and vault: see [Coming from Veriq?](#coming-from-veriq)
+> Jerry is named after a golden retriever: the dog-eared J in the logo is his ear.
 
 ## See it in action
 
@@ -47,7 +47,7 @@ Screenshots of Jerry testing a demo shop.
 | Your computer | Download |
 |---|---|
 | Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.9-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.9/Jerry-1.0.0-alpha.9-arm64.dmg) |
-| Windows 10 or 11, 64-bit | [Veriq-1.0.0-alpha.5-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe) (Jerry for Windows is coming) |
+| Windows 10 or 11, 64-bit | [Windows installer (.exe), alpha.5](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-win-x64.exe) (Jerry for Windows is coming) |
 | Linux, 64-bit | [AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.5/Veriq-1.0.0-alpha.5-linux-amd64.deb), alpha.5 (Jerry for Linux is coming) |
 
 Intel Macs are not built yet.
@@ -73,15 +73,6 @@ These builds are **not signed yet**, so your computer warns you the first time. 
 **Linux**
 - AppImage: `chmod +x Jerry-*.AppImage`, then run it.
 - Debian or Ubuntu: `sudo apt install ./Jerry-*.deb`.
-
-## Coming from Veriq?
-
-Install Jerry the same way; your projects, test cases and vault carry over. Then:
-
-- **Mac:** delete the old **Veriq** app from Applications. If macOS asks whether Jerry may use "Veriq Safe Storage" in your keychain, click **Always Allow**: it holds the key that encrypts your vault. Desktop app testing needs Screen Recording granted to Jerry again.
-- **Windows:** the Jerry installer updates Veriq in place. If Veriq still shows in the Start menu afterwards, uninstall it in **Settings → Apps**; your data stays.
-
-alpha.5 and earlier, called Veriq, stay on the [Releases](https://github.com/Apptware-Product-Labs/jerry/releases) page.
 
 ## Before you start
 
