@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.13**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.14**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.13`). Alpha.13 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.14`). Alpha.13 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,11 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** save checks as test cases, group them in collections and run them again in parallel.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.14:
+
+- **Cursor limits on the Usage page:** with Cursor connected, Usage → Limits shows what's left of your Cursor plan this billing month: overall, Cursor's own models and other models, with the reset date. Jerry reads it with the sign-in you already have.
+- **More agents in Cost and Tokens:** agent CLIs that report their tokens or cost now count there too. Cursor doesn't report them yet, so its use shows under Limits.
 
 New in alpha.13:
 
