@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.14**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.15**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.14`). Alpha.13 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.15`). Alpha.15 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -30,8 +30,8 @@ Intel Macs are not built yet.
 
 ## Set up (5 minutes)
 
-1. **Connect an AI account** in Settings → Accounts. Sign in with Claude Code or Codex (Jerry opens the sign-in for you), or add an API key, or an agent CLI you already use.
-2. **Create a project** for the app you test: its name and the URL of each environment (local, staging…). Mark production URLs as production: Jerry then refuses saved secrets there unless you allow them.
+1. **Connect an AI account** in Settings → Providers. Sign in with Claude Code or Codex (Jerry opens the sign-in for you), or add an API key, or an agent CLI you already use.
+2. **Start testing:** on the start screen, paste your app's address and say what to check, e.g. `staging.myapp.com check that a new user can sign up`. Jerry adds the app and opens a session in one step. Add more environments (local, staging…) later in the app's settings, and mark production ones: Jerry then refuses saved secrets there unless you allow them.
 3. **Save test accounts in the Vault**: sign-ins, API keys, OAuth clients and test databases. The agent uses them without ever seeing the values. You can also skip this: the agent asks on a card when it needs an account.
 
 Use test accounts and test data only. Don't point Jerry at production data you aren't allowed to use with an AI service: what the agent reads on the page goes to the AI provider you chose.
@@ -41,9 +41,18 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Test a ticket:** paste a ticket or connect Jira/Linear, then type `/qa` and the ticket key or text in a new session. The agent investigates, proposes a plan for your OK, runs it and records checks and bugs.
 - **Explore a flow:** "Sign in as a customer, buy the cheapest item and check the receipt". Watch the live view, and use **Take control** to step in.
 - **Quality:** `/a11y`, `/visual`, `/perf`, `/security`, `/ai` on any page.
-- **Automate:** after a session, **Automate** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
-- **Regression:** save checks as test cases, group them in collections and run them again in parallel.
+- **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
+- **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.15:
+
+- **Start testing straight away:** the start screen is one box. Paste your app's address and say what to check (`staging.myapp.com check the sign-up`); Jerry adds the app and opens a session. No setup first.
+- **Plainer words:** projects are now **apps**, collections are **suites**, and the modes are **Plan first**, **Check with me** and **On its own**.
+- **Suites explained, and one click to make one:** Test cases says what a suite is and how to make one. After a session, **Save as a suite** keeps its checks as test cases in a suite you can rerun in one click.
+- **Commands:** type `/` to see the six everyday commands first; the rest are under More.
+- **Provider updates:** Settings → Providers shows each AI tool's version and an **Update** button when a newer one is out. Jerry's own Claude Code and Codex can move to the newest release and back to the tested one.
+- **Fixes:** a thin line instead of a wide band when you resize the live panel; menu text no longer cut off.
 
 New in alpha.14:
 
@@ -58,7 +67,7 @@ New in alpha.13:
 
 New in alpha.12:
 
-- **Usage:** a new page in the sidebar shows what each Claude and Codex sign-in has left (session, weekly and monthly limits, with the time until each resets and whether you're using it faster than the window allows), and what Jerry's sessions cost and used, by day, account, project and model.
+- **Usage:** a new page in the sidebar shows what each Claude and Codex sign-in has left (session, weekly and monthly limits, with the time until each resets and whether you're using it faster than the window allows), and what Jerry's sessions cost and used, by day, account, app and model.
 - **Cursor as the AI:** under Settings → Providers → Agent CLI, Jerry can use the Cursor CLI (`agent`) with your Cursor sign-in.
 - **Steadier sign-in checks:** with several Claude accounts, Jerry no longer shows a blank "could not read the sign-in status" at startup.
 
@@ -92,8 +101,8 @@ New in alpha.6:
 
 New in alpha.5:
 
-- **Share a project through Git:** project menu → **Save to folder…** (your app's repository, say). Test cases, collections, environments and templates become plain files with no secrets; while linked, edits flow both ways, and the project menu commits, pulls, pushes and switches branches, with the changes described in words.
-- **Run collections in CI without the AI:** `jerry-run` runs a collection's API tests and the cases with a kept Playwright test, headless, with JUnit output.
+- **Share an app's tests through Git:** app menu → **Save to folder…** (your app's repository, say). Test cases, suites, environments and templates become plain files with no secrets; while linked, edits flow both ways, and the project menu commits, pulls, pushes and switches branches, with the changes described in words.
+- **Run suites in CI without the AI:** `jerry-run` runs a suite's API tests and the cases with a kept Playwright test, headless, with JUnit output.
 - **Something went wrong?** Help → Save a Problem Report… writes a file with your version, system and recent errors (no secrets). Send it to us with what you were doing.
 - **Ticket templates:** Templates → Tickets. Bugs you file and the QA review you post on a ticket read like a GitHub, Jira or Linear issue; customise the headings and sections, and pick a template in the File ticket and comment dialogs.
 - **Copy on AI replies:** a Copy button under each reply copies it as Markdown.
@@ -102,7 +111,7 @@ New in alpha.4, from your feedback:
 
 - **Vault values per environment:** one entry holds its username, password or key for each environment; Jerry picks the right one for the page or run.
 - **Several users in one session:** "the admin approves what the customer ordered". The agent opens a private browser per user, and the live view has a tab per user.
-- **Collections:** drag cases onto a collection, reorder them, use folders, and export a collection as Markdown, CSV, Excel or a Playwright spec.
+- **Suites:** drag cases onto a suite, reorder them, use folders, and export a suite as Markdown, CSV, Excel or a Playwright spec.
 - **Report templates:** Report templates in the sidebar. Give the agent a report your team already uses and it drafts a template for you to review; exports can include video clips of the steps before each bug.
 - **Editable tickets:** filing a bug opens the ticket as it will be filed, to edit and choose attachments (video for Jira and Linear). After testing a ticket, Report → "Comment on KEY…" posts a QA comment with proof.
 - **API tests:** Test cases → Import API tests (OpenAPI, Swagger, Postman), or Report → "Save API calls as tests" in a session. Jerry runs them itself, many at once, with no AI.
@@ -131,5 +140,5 @@ Send feedback to the Jerry channel. If something broke, add the file from **Help
 - Windows and Linux builds pass the automated tests on their CI runners but have had little hands-on use. Tell us what doesn't work there.
 - Native desktop app testing is macOS only.
 - Database entries are read-only (PostgreSQL, MySQL, SQLite); MySQL has had the least real use.
-- Everything is stored on your computer; to share a project with your team, save it to a folder in a Git repository.
+- Everything is stored on your computer; to share an app's tests with your team, save it to a folder in a Git repository.
 - Jira, GitHub and Linear filing has been tested against stand-ins, not live accounts yet. Tell us at once if filing or commenting fails.

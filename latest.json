@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-alpha.14",
-  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.14",
-  "notes": "Cursor usage limits on the Usage page, and agent CLIs' reported tokens and cost. Mac only for now.",
+  "version": "1.0.0-alpha.15",
+  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.15",
+  "notes": "Start testing from one box with no setup, apps and suites in plainer words, save a session's checks as a suite, and one-click updates for AI tools. Mac only for now.",
   "files": {
-    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.14/Jerry-1.0.0-alpha.14-arm64.dmg"
+    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.15/Jerry-1.0.0-alpha.15-arm64.dmg"
   }
 }
