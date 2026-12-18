@@ -4,7 +4,7 @@ This is an early build (**1.0.0-alpha.16**). Please use it on real testing work 
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.16`). Alpha.16 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.16`). Alpha.16 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
 
 | Computer | File |
 |---|---|
