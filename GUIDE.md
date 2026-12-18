@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.15**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.16**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.15`). Alpha.15 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.16`). Alpha.16 is Mac only; on Windows and Linux use `v1.0.0-alpha.5` until Jerry builds for them follow:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,14 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.16:
+
+- **A tidier sidebar:** Overview first, then **Test** (Tests & suites, API), **Results** (Bugs, Runs, Quality) and **Setup** (Test data, Connections, Templates), with Settings last. History is now **Runs**; the vault and files sit together under **Test data**; Usage and Your week are tabs in **Settings**.
+- **An API page:** your app's API tests in one list, with an editor that sends a request straight away. **Paste cURL** turns a command from your browser's dev tools into a request; an address on one of your app's environments becomes `{{baseUrl}}`, so the test runs on every environment. Passwords, tokens, cookies and keys are left out, with a note to save them in the vault. **Save as test**, **Add to suite**, and **Import OpenAPI or Postman** for one test per endpoint.
+- **Load testing:** open a request on the API page and choose **Load test**. Set how many virtual users (up to 200), for how long and how fast they join, and when it passes (for example p95 under 500 ms, errors at most 1%). Watch requests per second, latency and errors live; results are kept on **Quality → Load**. It only runs against your app's own environments, never one marked production.
+- **First steps:** a short checklist in the sidebar (run a test, save a test case, run a suite, connect Jira or Linear). Each step opens where it happens; hide it any time.
+- **Fixes:** the header value box in the request editor is full width again; the **Save as a suite** card lines up with the message box.
 
 New in alpha.15:
 
@@ -114,7 +122,7 @@ New in alpha.4, from your feedback:
 - **Suites:** drag cases onto a suite, reorder them, use folders, and export a suite as Markdown, CSV, Excel or a Playwright spec.
 - **Report templates:** Report templates in the sidebar. Give the agent a report your team already uses and it drafts a template for you to review; exports can include video clips of the steps before each bug.
 - **Editable tickets:** filing a bug opens the ticket as it will be filed, to edit and choose attachments (video for Jira and Linear). After testing a ticket, Report → "Comment on KEY…" posts a QA comment with proof.
-- **API tests:** Test cases → Import API tests (OpenAPI, Swagger, Postman), or Report → "Save API calls as tests" in a session. Jerry runs them itself, many at once, with no AI.
+- **API tests:** the **API** page (paste a cURL, or import OpenAPI, Swagger or Postman), or Report → "Save API calls as tests" in a session. Jerry runs them itself, many at once, with no AI.
 
 ## What we want to hear
 

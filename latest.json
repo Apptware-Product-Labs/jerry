@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-alpha.15",
-  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.15",
-  "notes": "Start testing from one box with no setup, apps and suites in plainer words, save a session's checks as a suite, and one-click updates for AI tools. Mac only for now.",
+  "version": "1.0.0-alpha.16",
+  "url": "https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.16",
+  "notes": "Load testing for API requests, an API page with cURL paste, a tidier sidebar grouped by Test, Results and Setup, and a first-steps checklist. Mac only for now.",
   "files": {
-    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.15/Jerry-1.0.0-alpha.15-arm64.dmg"
+    "mac": "https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.16/Jerry-1.0.0-alpha.16-arm64.dmg"
   }
 }
