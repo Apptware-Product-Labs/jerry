@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.16**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.17**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.16`). Alpha.16 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.17`). Alpha.17 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,14 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.17:
+
+- **Load test a whole suite:** a suite with API tests has a **Load test** button. Each virtual user sends the suite's API tests in order (sign in, browse, add to cart…) and starts again, and the results show figures for each request and how many times users got through the whole flow. UI test cases are left out.
+- **A pause between requests:** set how long each user waits after an answer, like a person reading the page, so 50 users behave like 50 people rather than 50 scripts.
+- **Compared with the last run:** a finished load test shows requests per second, p50, p95, p99 and errors next to the previous run of the same request or suite. Worse is red, better green, small changes grey.
+- **Kept with the suite:** a suite's load settings and environment are remembered for next time and saved in its `.veriq` file, so the team shares them through Git.
+- **Load tests in CI:** `jerry-run --load` runs a suite's load test from the saved folder, prints figures for each request and whether each limit held, and exits 1 when one doesn't (`--junit` writes one test per limit). Settings can be changed with `--users`, `--duration`, `--pause`, `--p95` and others. Never against production.
 
 New in alpha.16:
 
