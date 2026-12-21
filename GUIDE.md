@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.17**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.18**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.17`). Alpha.17 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.18`). Alpha.18 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,10 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.18:
+
+- **Pass values between API tests:** an API test can save a value from its answer (a token after signing in, the id of an order it created, a session cookie) under **Save from the response**, and the tests after it use it as `{{name}}`. Jerry runs each test after the ones whose values it needs, and tests sharing a session one after another. Tokens, sessions and cookies are hidden everywhere and never reach the AI. It works when you run the suite, in **Send now**, in load tests (each virtual user signs in for itself), in `jerry-run` and in the Playwright export.
 
 New in alpha.17:
 
