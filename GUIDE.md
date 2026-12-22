@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.18**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.19**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.18`). Alpha.18 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.19`). Alpha.19 is for Mac and Linux; on Windows use `v1.0.0-alpha.5` until the Jerry build for it follows:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,10 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.19:
+
+- **Use API values in UI cases:** a UI test case can use a value an API test in the same suite saved: create an order through the API, then have the agent open `{{orderId}}` in the browser and check it. Jerry sends those API tests first, and a case whose value wasn't saved is marked blocked instead of running without it. Tokens and sessions stay hidden: the agent only sees `{{name}}`, and Jerry puts the value in, on the run's own environment only.
 
 New in alpha.18:
 
