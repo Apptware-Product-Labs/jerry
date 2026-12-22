@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.20**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.21**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.20`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.21`):
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,13 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.21:
+
+- **Tickets with little in them:** when a ticket is just a feature name, Jerry looks for the feature in the app's code and asks you only what's still open. If no code is connected, a card in the session lets you choose the folders (the web app and its API together), or say not to ask. They are folders already on your computer, from GitHub, GitLab or anywhere else. What Jerry concludes from code is listed as assumed in the plan, for you to confirm.
+- **See and free space:** **Settings → Storage** shows what recordings, screenshots and logs take. Delete old recordings by age or one session at a time, or let Jerry do it after 7, 30 or 90 days (off unless you turn it on). Results, bugs and screenshots stay, and open bugs keep their video clip.
+- **Fixed:** deleting a session or app now removes its screenshots and other files too.
+- **Fixed:** saving an app's settings no longer drops its shared folder, performance budgets or accessibility level.
 
 New in alpha.20:
 
