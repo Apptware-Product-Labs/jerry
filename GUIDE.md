@@ -4,7 +4,7 @@ This is an early build (**1.0.0-alpha.20**). Please use it on real testing work 
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.20`). The Windows build is a trial: we haven't run it on a Windows PC yet, so please tell us how it goes:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.20`):
 
 | Computer | File |
 |---|---|
