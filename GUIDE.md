@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.19**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.20**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.19`). The Windows build is a trial: we haven't run it on a Windows PC yet, so please tell us how it goes:
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.20`). The Windows build is a trial: we haven't run it on a Windows PC yet, so please tell us how it goes:
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,11 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.20:
+
+- **A calmer look:** Jerry starts in the light theme, and the default dark theme is now **Graphite**, a neutral grey in place of navy. Jerry Night is still in **Settings → Appearance**, next to **Match system** if you want Jerry to follow your computer. If you picked a theme yourself, you keep it.
+- **Easier to read:** one clear font (Inter) on every system, larger small text, and stronger greys in every theme.
 
 New in alpha.19:
 

@@ -42,13 +42,13 @@ Screenshots of Jerry testing a demo shop.
 
 ## Download
 
-**[Latest build: 1.0.0-alpha.19 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.19)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
+**[Latest build: 1.0.0-alpha.20 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.20)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
 
 | Your computer | Download |
 |---|---|
-| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.19-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.19/Jerry-1.0.0-alpha.19-arm64.dmg) |
-| Windows 10 or 11, 64-bit | [Jerry-1.0.0-alpha.19-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.19/Jerry-1.0.0-alpha.19-win-x64.exe) (trial: we haven't run it on a Windows PC yet, so [tell us](https://github.com/Apptware-Product-Labs/jerry/discussions) how it goes) |
-| Linux, 64-bit | [Jerry-1.0.0-alpha.19-linux-x86_64.AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.19/Jerry-1.0.0-alpha.19-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.19/Jerry-1.0.0-alpha.19-linux-amd64.deb) |
+| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.20-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.20/Jerry-1.0.0-alpha.20-arm64.dmg) |
+| Windows 10 or 11, 64-bit | [Jerry-1.0.0-alpha.20-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.20/Jerry-1.0.0-alpha.20-win-x64.exe) (trial: we haven't run it on a Windows PC yet, so [tell us](https://github.com/Apptware-Product-Labs/jerry/discussions) how it goes) |
+| Linux, 64-bit | [Jerry-1.0.0-alpha.20-linux-x86_64.AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.20/Jerry-1.0.0-alpha.20-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.20/Jerry-1.0.0-alpha.20-linux-amd64.deb) |
 
 Intel Macs are not built yet.
 
