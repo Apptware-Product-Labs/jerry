@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For admins · Jerry</title>
+<meta name="description" content="Does an admin have to approve Jerry in Jira, GitHub, GitLab or Linear? Usually not. What each connection asks for, tracker by tracker.">
+<meta property="og:title" content="For admins · Jerry">
+<meta property="og:description" content="Does an admin have to approve Jerry in Jira, GitHub, GitLab or Linear? Usually not. What each connection asks for, tracker by tracker.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://apptware-product-labs.github.io/jerry/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apptware-product-labs.github.io/jerry/admins.html">
+<meta name="theme-color" content="#ffc44d">
+<link rel="icon" href="img/jerry-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav">
+  <a class="nav__brand" href="./" aria-label="Jerry, home"><img src="img/jerry-wordmark-light.svg" alt="Jerry" width="80" height="30"></a>
+  <nav class="nav__links" aria-label="Main"><a href="./#how">How it works</a><a href="security.html">Security</a><a href="admins.html">For admins</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a></nav>
+  <details class="nav__menu"><summary>Menu</summary><nav aria-label="Menu"><a href="./#how">How it works</a><a href="security.html">Security</a><a href="admins.html">For admins</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a></nav></details>
+  <a class="btn btn--navy" href="./#download">Download</a>
+</header>
+
+<main id="main" class="doc">
+<section class="doc__top doc__top--gold"><h1>Do I need an admin?</h1><p class="doc__lead">Usually not. A tester connects with their own access, and Jerry can never see more than that person can. Some companies restrict tokens or new apps, and then an admin has a say.</p></section>
+
+<section class="doc__s"><h2>Tracker by tracker</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Tracker</th><th scope="col">How a tester connects</th><th scope="col">When an admin is needed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jira Cloud</th><td>Their email and an API token they make themselves</td><td data-l="Admin needed: ">If your organization restricts API tokens. No app is installed in Jira.</td></tr>
+<tr><th scope="row">Jira Data Center</th><td>A personal access token</td><td data-l="Admin needed: ">If personal tokens are turned off</td></tr>
+<tr><th scope="row">GitHub</th><td>A fine-grained token for one repository, with Issues read and write, and Pull requests read</td><td data-l="Admin needed: ">If the organization approves fine-grained tokens. An owner then approves the request.</td></tr>
+<tr><th scope="row">GitLab</th><td>An access token, or a browser sign-in. On gitlab.com or your own server.</td><td data-l="Admin needed: ">If tokens or user-made applications are restricted</td></tr>
+<tr><th scope="row">Linear</th><td>A personal API key, or a browser sign-in that may read, add issues and add comments</td><td data-l="Admin needed: ">If your workspace reviews new apps or restricts API keys</td></tr>
+<tr><th scope="row">None</th><td>Paste the ticket in, and copy the finished review back</td><td data-l="Admin needed: ">Never</td></tr>
+</tbody></table></div>
+<p>Browser sign-in for Linear and GitLab needs an application ID for now. Someone on your team registers Jerry there once, and the connection form shows how.</p>
+</section>
+
+<section class="doc__s"><h2>The smallest useful access</h2>
+<ul>
+<li><b>Reading only:</b> a GitLab token with <b>read_api</b>, or a GitHub token with Issues and Pull requests set to read. Jerry can test from tickets, and the tester copies results back by hand.</li>
+<li><b>Reading and filing:</b> GitLab needs the full <b>api</b> scope, because it has nothing narrower that can create an issue. A project access token keeps that to one project.</li>
+<li><b>Jira:</b> a normal API token has all the access its owner has. A separate account with access to one project keeps it small.</li>
+</ul></section>
+
+<section class="doc__s"><h2>What to check before a pilot</h2>
+<ul>
+<li>Testers may use the AI provider they plan to connect, with this app’s data.</li>
+<li>There is a test environment with test accounts. Don’t start on production.</li>
+<li>Your computers allow an unsigned app, or IT can allow this one by its checksum.</li>
+<li>The network lets Jerry reach the AI provider, your tracker, <b>registry.npmjs.org</b> and <b>raw.githubusercontent.com</b>.</li>
+</ul>
+<p>The <a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/PILOT.md">pilot guide</a> is a two-week plan with tasks and questions. The <a href="security.html">security page</a> says where data goes.</p>
+</section>
+
+<section class="doc__s"><h2>Taking access away</h2><p>Revoke the token in the tracker, or delete the connection in Jerry. Deleting a connection made with a browser sign-in also asks the tracker to end it. A pasted token stays valid in the tracker until someone revokes it there.</p></section>
+</main>
+<footer class="foot">
+  <div class="foot__top">
+    <p>Jerry is an early build by Apptware Product Labs. What you report decides what gets fixed next.</p>
+    <a href="#top">Back to top</a>
+  </div>
+  <a class="foot__say" href="https://github.com/Apptware-Product-Labs/jerry/discussions/new?category=general">Tell us what broke</a>
+  <div class="foot__row">
+    <p class="foot__links"><a href="security.html">Security and privacy</a><a href="admins.html">For admins</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a><a href="https://github.com/Apptware-Product-Labs/jerry/releases">All builds</a><a href="https://github.com/Apptware-Product-Labs/jerry/discussions">Discussions</a></p>
+    <p>© 2026 Apptware Product Labs</p>
+  </div>
+  
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

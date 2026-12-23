@@ -3,174 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jerry, the AI QA desktop app</title>
-<meta name="description" content="Jerry is a desktop app where an AI agent tests your web app in a real browser and brings back every check with its evidence. Free alpha for Mac.">
-<meta property="og:title" content="Jerry, the AI QA desktop app">
-<meta property="og:description" content="Tell Jerry what to test. An AI agent checks it in a real browser and brings back every check with its evidence. Free alpha for Mac.">
+<title>Jerry, the AI tester for your web app</title>
+<meta name="description" content="A desktop app where an AI agent tests your web app in a real browser and brings back every check with a screenshot. Free alpha for Mac, Windows and Linux.">
+<meta property="og:title" content="Jerry, the AI tester for your web app">
+<meta property="og:description" content="A desktop app where an AI agent tests your web app in a real browser and brings back every check with a screenshot. Free alpha for Mac, Windows and Linux.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://apptware-product-labs.github.io/jerry/img/og.jpg">
-<meta name="theme-color" content="#050506">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://apptware-product-labs.github.io/jerry/">
+<meta name="theme-color" content="#ffc44d">
 <link rel="icon" href="img/jerry-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="nav">
+  <a class="nav__brand" href="./" aria-label="Jerry, home"><img src="img/jerry-wordmark-light.svg" alt="Jerry" width="80" height="30"></a>
+  <nav class="nav__links" aria-label="Main"><a href="#how">How it works</a><a href="security.html">Security</a><a href="admins.html">For admins</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a></nav>
+  <details class="nav__menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#how">How it works</a><a href="security.html">Security</a><a href="admins.html">For admins</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a></nav></details>
+  <a class="btn btn--navy" href="#download">Download</a>
+</header>
 
-<nav class="nav" aria-label="Main">
-  <a class="nav__brand" href="./"><img src="img/jerry-mark.svg" alt="" width="14" height="22">Jerry</a>
-  <div class="nav__links">
-    <a href="#tour">Tour</a>
-    <a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a>
-    <a href="https://github.com/Apptware-Product-Labs/jerry/releases">Releases</a>
-    <a href="https://github.com/Apptware-Product-Labs/jerry/discussions">Feedback</a>
-    <a class="pill pill--light pill--sm" href="#download">Download</a>
+<main id="main">
+
+<section class="hero">
+  <div class="hero__say">
+    <h1 class="lines"><span class="line"><span data-line style="--i:0">Throw Jerry</span></span> <span class="line"><span data-line style="--i:1">a ticket</span></span></h1>
+    <p class="hero__lead" data-rise style="--i:3">Jerry is a desktop app. Its AI agent tests your web app in a real browser and brings back every check, with a screenshot to prove it.</p>
+    <p class="hero__go" data-rise style="--i:4"><a class="btn btn--navy btn--big" data-get href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-arm64.dmg">Download for Mac</a> <a class="link" href="#try">Try to beat him first</a></p>
+    <p class="small" data-rise style="--i:5">Free alpha for Mac, Windows and Linux. No Jerry account.</p>
   </div>
-</nav>
+  <figure class="hero__dog"><img src="img/fetch.webp" width="1400" height="1240" alt="A golden retriever trotting back across the grass with a tennis ball in its mouth" fetchpriority="high"></figure>
+</section>
 
-<main class="tiles">
-
-  <header class="tile tile--stage span-all hero" id="hero">
-    <div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero__intro">
-      <img class="hero__icon" src="img/icon.png" alt="" width="72" height="72">
-      <h1 class="hero__title">Meet Jerry.<span class="hero__sub">Your AI tester.</span></h1>
-      <p class="hero__ask" aria-label="Tell Jerry what to test, in plain words."><span class="hero__ask-say">Tell him to</span> <span class="typed" id="typed">verify ticket SHOP-12</span><i class="caret" aria-hidden="true"></i></p>
-      <p class="hero__lead">An AI agent tests your web app in a real browser and brings back every check with the screenshots to prove it.</p>
-      <div class="hero__actions">
-        <a class="pill pill--light" href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-arm64.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10"/></svg>Download for Mac</a>
-        <a class="pill pill--glass" href="#tour">Take the tour</a>
-      </div>
-      <p class="hero__meta">Free alpha · Mac (Apple silicon), Windows and Linux</p>
+<section class="try" id="try">
+  <div class="try__say" data-reveal>
+    <h2>Three bugs hide in this shop</h2>
+    <p>Play with it and see how many you spot. Then send Jerry.</p>
+    <div class="ticket">
+      <h3>SHOP-12</h3>
+      <ul><li>A Trail Mug costs $12.50.</li><li>Shipping is $4.00, and free from $25.00.</li><li>An order needs at least one mug.</li><li>The receipt matches the cart.</li></ul>
     </div>
-
-    <figure class="hero__stage">
-      <div class="hero__app" id="hero-app">
-        <div class="frame__bar"><span class="lights"><i></i><i></i><i></i></span><span class="frame__name">Jerry</span></div>
-        <img src="img/app-checks.webp" alt="Jerry after a test session: the agent's findings beside its checks, 5 passed, 5 failed and 1 blocked, each with screenshots" width="2560" height="1440" fetchpriority="high">
+    <p class="try__score" id="try-score" aria-live="polite">You have found 0 of 3.</p>
+  </div>
+  <div class="try__stage" data-reveal>
+    <div class="shop" data-ui id="shop">
+      <div class="shop__bar">Demo Shop</div>
+      <div class="shop__item"><svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path fill="#1b2160" d="M18 24h48v44a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z"/><path fill="#2a3282" d="M54 24h12v44a10 10 0 0 1-10 10h-6c3-2 4-6 4-10z"/><path fill="#1b2160" d="M66 32h6a12 12 0 0 1 12 12v6a12 12 0 0 1-12 12h-6v-8h5a5 5 0 0 0 5-5v-4a5 5 0 0 0-5-5h-5z"/><ellipse cx="42" cy="24" rx="24" ry="5" fill="#0f1440"/><ellipse cx="42" cy="25" rx="19" ry="3" fill="#6b3a16"/><path fill="#ffc44d" d="M28 60l10-15 6 8 4-5 8 12z"/></svg>
+        <div><b>Trail Mug</b><span>$12.50 each</span></div>
+        <div class="qty"><button type="button" id="less" aria-label="One mug fewer">−</button><output id="qty" aria-label="Quantity">1</output><button type="button" id="more" aria-label="One mug more">+</button></div>
       </div>
-      <div class="live" id="live" aria-hidden="true">
-        <div class="live__head"><span class="live__dot"></span><span class="live__title" id="live-title">Jerry is testing SHOP-12</span><span class="live__count" id="live-count">0 checks</span></div>
-        <div class="live__bar"><i id="live-bar"></i></div>
-        <ul class="live__list" id="live-list"></ul>
-      </div>
-    </figure>
-  </header>
-
-  <section class="tile tile--text span-all statement">
-    <p>Jerry is a desktop app where an AI agent tests your web app in a real browser, <span class="dim">and brings back every check with the screenshots to prove it.</span></p>
-    <p class="dim">You say what to test. You decide what becomes a bug. You keep the checks and run them again, without the AI.</p>
-  </section>
-
-  <section class="tile step" aria-labelledby="s1">
-    <div class="mini" aria-hidden="true">
-      <div class="mini__card">
-        <span class="mini__who"><img src="img/jerry-mark.svg" alt="" width="9" height="14">New test session</span>
-        <p class="type"><span>Verify SHOP-12: two Trail Mugs should total $25.00 on the page and in the API.</span></p>
-        <div class="mini__send"><span>Opus 5.5</span><i>↑</i></div>
-      </div>
+      <dl class="sum"><div><dt>Mugs</dt><dd id="s-sub">$12.50</dd></div><div><dt>Shipping</dt><dd id="s-ship">$4.00</dd></div><div class="sum__all"><dt>Total</dt><dd id="s-all">$16.50</dd></div></dl>
+      <button type="button" class="shop__buy" id="buy">Place order</button>
+      <p class="shop__receipt" id="receipt" aria-live="polite">Your receipt shows up here.</p>
     </div>
-    <h2 id="s1" class="step__text">Say what to test. <span class="dim">In plain words, or hand it a Jira, GitHub, GitLab or Linear ticket.</span></h2>
-  </section>
-
-  <section class="tile step" aria-labelledby="s2">
-    <div class="mini" aria-hidden="true">
-      <div class="mini__card mini__bug">
-        <div class="mini__row"><span class="sev">high</span><b>GET /api/cart ignores quantity</b></div>
-        <p class="mini__dim">2 mugs: API total 12.5, the page shows $25.00.</p>
-        <div class="mini__shot"><i></i><i></i><i></i></div>
-        <div class="mini__actions"><span>Discard</span><span class="file">File to Jira</span></div>
-        <div class="toast">SHOP-31 created</div>
-      </div>
+    <div class="found">
+      <button type="button" class="btn btn--gold btn--big" id="send">Send Jerry</button>
+      <ol class="found__list" id="found" aria-live="polite"><li class="wait"><b>Planned</b><div><strong>Two mugs cost $25.00</strong></div></li><li class="wait"><b>Planned</b><div><strong>Shipping is free from $25.00</strong></div></li><li class="wait"><b>Planned</b><div><strong>Shipping is free above $25.00</strong></div></li><li class="wait"><b>Planned</b><div><strong>The receipt matches the cart</strong></div></li><li class="wait"><b>Planned</b><div><strong>An empty order is refused</strong></div></li></ol>
+      <p class="small" id="found-note">This demo runs a fixed script in your browser. The app sends a real AI agent to your own site.</p>
     </div>
-    <h2 id="s2" class="step__text">File only what is real. <span class="dim">Bugs are drafted with steps and screenshots, and filed when you say.</span></h2>
-  </section>
+  </div>
+</section>
 
-  <section class="tile step" aria-labelledby="s3">
-    <div class="mini" aria-hidden="true">
-      <div class="mini__card mini__run">
-        <div class="mini__row"><b>Cart total for 2 Trail Mugs</b><span class="tag">Playwright</span></div>
-        <p class="mini__dim">Sign in → add 2 Trail Mugs → open /cart → expect Total $25.00</p>
-        <div class="bar"><i></i></div>
-        <div class="mini__result"><span class="run">Running without AI…</span><span class="done">Passed · 4.2s · 0 tokens</span></div>
-      </div>
-    </div>
-    <h2 id="s3" class="step__text">Keep the checks. <span class="dim">Saved tests run again without the AI, alone or in parallel collections.</span></h2>
-  </section>
+<section class="reel">
+  <div class="reel__say" data-reveal>
+    <h2>A real session, sped up</h2>
+    <p>Jerry took a ticket about the cart in our demo shop, which has bugs planted in it. He ran 6 checks and found 3 bugs in 1 minute 53 seconds, for $0.54 of AI use.</p>
+  </div>
+  <div class="reel__film" data-reveal>
+    <video autoplay muted loop playsinline preload="metadata" poster="img/session.webp" width="1440" height="1080" aria-label="A recording of Jerry testing a demo shop: its checks beside the replay of the browser"><source src="img/session.mp4" type="video/mp4"></video>
+  </div>
+</section>
 
-  <section class="tile span-all tour" id="tour" aria-labelledby="tour-title">
-    <div class="tour__head">
-      <h2 id="tour-title">The whole app, one screen at a time.</h2>
-      <div class="tour__tabs" role="tablist" aria-label="App screens">
-        <button role="tab" aria-selected="true" aria-controls="tour-stage" data-i="0">Checks<i></i></button>
-        <button role="tab" aria-selected="false" aria-controls="tour-stage" data-i="1">Bugs<i></i></button>
-        <button role="tab" aria-selected="false" aria-controls="tour-stage" data-i="2">Test cases<i></i></button>
-        <button role="tab" aria-selected="false" aria-controls="tour-stage" data-i="3">Replay<i></i></button>
-        <button role="tab" aria-selected="false" aria-controls="tour-stage" data-i="4">Vault<i></i></button>
-        <button role="tab" aria-selected="false" aria-controls="tour-stage" data-i="5">Templates<i></i></button>
-      </div>
-    </div>
-    <p class="tour__say" id="tour-say" aria-live="polite"><b>Every check, with the proof.</b> <span class="dim">Passed, failed or blocked, each with the screenshots and the notes behind it.</span></p>
-    <div class="tour__stage tile--stage" id="tour-stage" role="tabpanel">
-      <div class="frame">
-        <div class="frame__bar"><span class="lights"><i></i><i></i><i></i></span><span class="frame__name">Jerry</span></div>
-        <div class="frame__screens">
-          <img class="is-on" src="img/app-checks.webp" alt="A finished session: the agent's findings beside the checks, 5 passed, 5 failed and 1 blocked, each with screenshots" width="2560" height="1440">
-          <img src="img/app-bugs.webp" alt="The bug list: each bug with its severity, steps to reproduce and a screenshot" width="2560" height="1440" loading="lazy">
-          <img src="img/app-tests.webp" alt="Saved test cases grouped into collections, with their last results" width="2560" height="1440" loading="lazy">
-          <img src="img/app-replay.webp" alt="Replaying a session: the shop's cart page at 0:33 of 1:07, with a video export button" width="2560" height="1440" loading="lazy">
-          <img src="img/app-vault.webp" alt="The Vault: test accounts the agent signs in with but never reads" width="2560" height="1440" loading="lazy">
-          <img src="img/app-templates.webp" alt="A ticket template being edited with a live preview of the bug ticket" width="2560" height="1440" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="how" id="how">
+  <div class="how__intro" data-reveal><h2>What he does with it</h2><p>You stay in charge the whole way. Jerry asks before he starts, and nothing reaches your tracker until you click.</p></div>
+  <div class="acc" id="acc">
+    <div class="acc__p is-open" style="--n:0"><button type="button" class="acc__b" aria-expanded="true" aria-controls="acc-0">Reads it</button><div class="acc__in" id="acc-0"><h3>Reads it</h3><p>Give him a Jira, GitHub, GitLab or Linear ticket, or one plain sentence. He reads the linked code changes too, and asks about whatever the ticket leaves out.</p><img src="img/h-read.webp" alt="The agent asking the tester about a detail the ticket leaves open" loading="lazy" width="1080" height="1080"></div></div>
+    <div class="acc__p" style="--n:1"><button type="button" class="acc__b" aria-expanded="false" aria-controls="acc-1">Plans it</button><div class="acc__in" id="acc-1"><h3>Plans it</h3><p>You see the test plan first: what the ticket says, what he had to assume, and what he will check. Change it or approve it.</p><img src="img/h-plan.webp" alt="The test plan Jerry proposed for the ticket" loading="lazy" width="1080" height="1080"></div></div>
+    <div class="acc__p" style="--n:2"><button type="button" class="acc__b" aria-expanded="false" aria-controls="acc-2">Tests it</button><div class="acc__in" id="acc-2"><h3>Tests it</h3><p>He signs in with your test account, clicks through the app in a real browser and calls the API behind it. Watch live, or take over.</p><img src="img/h-test.webp" alt="The demo shop’s cart as Jerry saw it while testing" loading="lazy" width="1080" height="1080"></div></div>
+    <div class="acc__p" style="--n:3"><button type="button" class="acc__b" aria-expanded="false" aria-controls="acc-3">Shows it</button><div class="acc__in" id="acc-3"><h3>Shows it</h3><p>Each check is passed, failed or blocked, with a screenshot. Bugs arrive with steps, ready for you to file or discard.</p><img src="img/h-show.webp" alt="A bug Jerry drafted, with steps and a screenshot" loading="lazy" width="1080" height="1080"></div></div>
+    <div class="acc__p" style="--n:4"><button type="button" class="acc__b" aria-expanded="false" aria-controls="acc-4">Keeps it</button><div class="acc__in" id="acc-4"><h3>Keeps it</h3><p>Save the checks as a suite. API tests and recorded Playwright tests run again without AI, on your computer or in CI.</p><img src="img/h-keep.webp" alt="The saved test cases from the session" loading="lazy" width="1080" height="1080"></div></div>
+    
+  </div>
+</section>
 
-  <section class="tile span-all grid" aria-label="Features">
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg><h3>Real browser</h3><p>Tests run in Chromium, the way a user clicks.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>APIs too</h3><p>Checks the page and the API behind it.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Native Mac apps</h3><p>On a Mac it can drive desktop apps.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg><h3>Reruns without AI</h3><p>A saved test spends no tokens.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="11" cy="18" r="1.5"/></svg><h3>Parallel runs</h3><p>Collections run side by side.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg><h3>Playwright export</h3><p>Take your tests to CI as code.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Local first</h3><p>No Jerry account, no cloud. Your data stays put.</p></div>
-    <div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6c0 4 3 5 3 5H3s3-1 3-5a6 6 0 0 1 6-6zM10 19a2 2 0 0 0 4 0"/></svg><h3>Bring your AI</h3><p>Claude or ChatGPT sign-in, or an API key.</p></div>
-  </section>
+<section class="papers">
+  <figure class="papers__dog"><img src="img/jump.webp" width="1300" height="1240" loading="lazy" alt="A golden retriever in mid-air over an agility jump"></figure>
+  <div class="papers__sheet">
+    <h2 data-reveal>Jerry’s papers</h2>
+    <dl>
+      <div data-reveal><dt>Lives</dt><dd>On your computer. Mac with Apple silicon, Windows 10 or 11, or 64-bit Linux.</dd></div>
+      <div data-reveal><dt>Eats</dt><dd>Your own AI: a Claude or ChatGPT subscription, Cursor, or an API key.</dd></div>
+      <div data-reveal><dt>Costs</dt><dd>Nothing during the alpha. Your AI provider bills its own part.</dd></div>
+      <div data-reveal><dt>Fetches from</dt><dd>Jira, GitHub, GitLab, Linear and Figma.</dd></div>
+      <div data-reveal><dt>Sniffs out</dt><dd>Broken flows, wrong API answers, accessibility problems, visual changes, slow pages, weak spots under load and basic security slips.</dd></div>
+      <div data-reveal><dt>Brings back</dt><dd>Checks with screenshots, a video replay, a PDF report, bug drafts and Playwright tests.</dd></div>
+      <div data-reveal><dt>Never</dt><dd>Files a bug on his own. He drafts it, you read it, you click File.</dd></div>
+      <div data-reveal><dt>Still learning</dt><dd>The builds aren’t signed yet, so your computer warns you once. Tracker connections are new. Intel Macs aren’t supported.</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <section class="tile span-all faq" id="faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Before you download</h2>
-    <div class="faq__list">
-      <details><summary>Is it free?</summary><p>The alpha is. You bring your own AI: sign in with a Claude or ChatGPT subscription, or add an API key.</p></details>
-      <details><summary>Which computers?</summary><p>Jerry is for Macs with Apple silicon (M1 or later), 64-bit Windows 10 and 11, and 64-bit Linux (an AppImage, or a .deb for Debian and Ubuntu).</p></details>
-      <details><summary>Why does my Mac warn me?</summary><p>The build is not signed yet. Drag Jerry to Applications, then click Open Anyway in System Settings → Privacy &amp; Security, or run the one command in <a href="https://github.com/Apptware-Product-Labs/jerry#install">the install notes</a>.</p></details>
-      <details><summary>Where does my data go?</summary><p>Projects, tests and the Vault stay on your computer. What the agent reads on the page goes to the AI provider you chose, so test with test accounts and test data.</p></details>
-      <details><summary>Does it file bugs by itself?</summary><p>Never. It drafts them with steps and screenshots; you read them and click File.</p></details>
-      <details><summary>How do updates work?</summary><p>Jerry looks for a newer build after it starts and once a day, tells you, and opens the download. Nothing installs by itself, and your projects stay.</p></details>
-      <details><summary>Something broke. What do I send?</summary><p>Help → Save a Problem Report… writes a file with your version, system and recent errors, with secrets taken out. Attach it to <a href="https://github.com/Apptware-Product-Labs/jerry/discussions/new?category=general">a post in our Discussions</a> with what you were doing.</p></details>
-      <details><summary>Who makes it?</summary><p>Apptware Product Labs. This is an early build, and your feedback decides what we fix next.</p></details>
-    </div>
-  </section>
+<section class="safe">
+  <h2 data-reveal>Jerry works from home</h2>
+  <div class="safe__cols">
+    <p data-reveal>There is no Jerry server and no Jerry account. Your tests, screenshots and recordings stay on your computer, and we get no usage data.</p>
+    <p data-reveal>Passwords and tokens are encrypted with your system’s keychain. Jerry fills them in for the AI, which never sees them.</p>
+    <p data-reveal>What the agent reads on your pages does go to the AI provider you choose. Test with test accounts and test data.</p>
+  </div>
+  <p class="safe__go" data-reveal><a class="btn btn--gold btn--big" href="security.html">See where data goes</a> <a class="link" href="admins.html">Do I need an admin?</a></p>
+</section>
 
-  <section class="tile span-all cta" id="download" aria-labelledby="cta-title">
-    <img src="img/icon.png" alt="" width="88" height="88">
-    <h2 id="cta-title">Throw Jerry a ticket.</h2>
-    <p class="dim">Download the free alpha, test something real this week, and tell us what got in the way.</p>
-    <div class="hero__actions">
-      <a class="pill pill--light" href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-arm64.dmg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10"/></svg>Download for Mac</a>
-      <a class="pill" href="https://github.com/Apptware-Product-Labs/jerry/discussions/new?category=general">Send feedback</a>
-    </div>
-    <p class="hero__meta">Linux: <a href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-linux-amd64.deb">.deb</a> · Windows: <a href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-win-x64.exe">.exe installer</a></p>
-  </section>
+<section class="faq" id="faq">
+  <h2 data-reveal>Before you download</h2>
+  <div class="faq__stack">
+    <details open><summary>Is it free?</summary><p>The alpha is. You bring the AI: sign in with a Claude or ChatGPT subscription, or add an API key. Tests you save as API tests or Playwright tests run again without any AI.</p></details>
+    <details><summary>Why does my computer warn me?</summary><p>The builds aren’t signed yet. On a Mac, open Jerry once, then choose Open Anyway in System Settings → Privacy &amp; Security. On Windows, choose More info, then Run anyway. The <a href="https://github.com/Apptware-Product-Labs/jerry#install">install notes</a> have every step.</p></details>
+    <details><summary>Does it replace our testers?</summary><p>No. A tester decides what matters, approves the plan and judges each finding. Jerry does the clicking, the screenshots and the write-up.</p></details>
+    <details><summary>Can our team share the tests?</summary><p>Yes, through Git. Save an app’s tests to a folder in your repository. They are plain files with no secrets in them, and edits flow both ways.</p></details>
+    <details><summary>How do updates work?</summary><p>Jerry looks for a newer build once a day and tells you. Nothing installs by itself, and your work stays.</p></details>
+    <details><summary>Something broke. What do I send?</summary><p>Choose Help → Save a Problem Report… It writes a file with your version, system and recent errors, with secrets taken out. Nothing is sent until you <a href="https://github.com/Apptware-Product-Labs/jerry/discussions/new?category=general">attach it to a post</a>, and those posts are public.</p></details>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <h2 class="sr-only">Download Jerry</h2>
+  <a class="get__go" data-get-link href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-arm64.dmg"><span class="get__what" data-get-what>Downloads Jerry for Mac, about 100 MB. Free.</span><span class="get__word" aria-hidden="true">Fetch</span></a>
+  <p class="get__all"><a data-os="mac" href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-arm64.dmg">Mac, Apple silicon</a><a data-os="win" href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-win-x64.exe">Windows 10 and 11</a><a data-os="linux" href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-linux-x86_64.AppImage">Linux AppImage</a><a href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-linux-amd64.deb">Debian and Ubuntu .deb</a><a href="https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.22">Checksums and notes</a></p>
+</section>
 
 </main>
-
 <footer class="foot">
-  <span>© 2026 Apptware Product Labs. Jerry is named after a golden retriever; the dog-eared J is his ear.</span>
-  <span class="foot__links"><a href="https://github.com/Apptware-Product-Labs/jerry#install">Install</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/PILOT.md">Pilot missions</a><a href="https://github.com/Apptware-Product-Labs/jerry/releases">All builds</a></span>
+  <div class="foot__top">
+    <p>Jerry is an early build by Apptware Product Labs. What you report decides what gets fixed next.</p>
+    <a href="#top">Back to top</a>
+  </div>
+  <a class="foot__say" href="https://github.com/Apptware-Product-Labs/jerry/discussions/new?category=general">Tell us what broke</a>
+  <div class="foot__row">
+    <p class="foot__links"><a href="security.html">Security and privacy</a><a href="admins.html">For admins</a><a href="https://github.com/Apptware-Product-Labs/jerry/blob/main/GUIDE.md">Guide</a><a href="https://github.com/Apptware-Product-Labs/jerry/releases">All builds</a><a href="https://github.com/Apptware-Product-Labs/jerry/discussions">Discussions</a></p>
+    <p>© 2026 Apptware Product Labs</p>
+  </div>
+  <p class="foot__cred">Jerry is named after a golden retriever; the dogs pictured are other good dogs. <a href="https://commons.wikimedia.org/w/index.php?curid=2879132">Golden Retriever with tennis ball</a> by Scott Beckner and <a href="https://commons.wikimedia.org/w/index.php?curid=2031084">Golden Retriever agility jump</a> by Ron Armstrong, both <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
 </footer>
-
 <script src="site.js"></script>
 </body>
 </html>
