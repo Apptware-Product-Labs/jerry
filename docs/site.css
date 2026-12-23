@@ -174,7 +174,7 @@ thead th { font-weight: 600; } tbody th { font-weight: 650; width: 24%; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes line { from { transform: translateY(105%); } }
 @keyframes drift { from { transform: scale(1.08) translateX(-1.5%); } }
-.line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; padding-left: 0.05em; margin-left: -0.05em; }
+.line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; padding-inline: 0.05em 0.1em; margin-inline: -0.05em -0.1em; }
 [data-line] { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .js [data-rise] { animation: rise 800ms var(--out) both; animation-delay: calc(var(--i) * 90ms + 120ms); }
