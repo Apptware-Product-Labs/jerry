@@ -2,7 +2,7 @@
 
 # Jerry
 
-**The AI QA desktop app.** Give Jerry a ticket or a flow to check: an AI agent tests your web app in a real browser while you watch, records each check with evidence, files bugs to Jira, GitHub or Linear when you say so, and writes the QA report. Your saved tests then run again without the AI.
+**The AI QA desktop app.** Give Jerry a ticket or a flow to check: an AI agent tests your web app in a real browser while you watch, records each check with evidence, files bugs to Jira, GitHub, GitLab or Linear when you say so, and writes the QA report. Your saved tests then run again without the AI.
 
 > Early builds for QA teams and pilots, from Apptware Product Labs. Expect rough edges and tell us about them.
 
@@ -22,7 +22,7 @@
 
 ![Replaying a session](images/02-replay.png)
 
-**Bugs come with steps and evidence**, ready to file to Jira, GitHub or Linear when you click File.
+**Bugs come with steps and evidence**, ready to file to Jira, GitHub, GitLab or Linear when you click File.
 
 ![The bug list](images/03-bugs.png)
 
@@ -42,13 +42,13 @@ Screenshots of Jerry testing a demo shop.
 
 ## Download
 
-**[Latest build: 1.0.0-alpha.21 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.21)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
+**[Latest build: 1.0.0-alpha.22 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.22)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
 
 | Your computer | Download |
 |---|---|
-| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.21-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.21/Jerry-1.0.0-alpha.21-arm64.dmg) |
-| Windows 10 or 11, 64-bit | [Jerry-1.0.0-alpha.21-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.21/Jerry-1.0.0-alpha.21-win-x64.exe) |
-| Linux, 64-bit | [Jerry-1.0.0-alpha.21-linux-x86_64.AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.21/Jerry-1.0.0-alpha.21-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.21/Jerry-1.0.0-alpha.21-linux-amd64.deb) |
+| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.22-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-arm64.dmg) |
+| Windows 10 or 11, 64-bit | [Jerry-1.0.0-alpha.22-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-win-x64.exe) |
+| Linux, 64-bit | [Jerry-1.0.0-alpha.22-linux-x86_64.AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.22/Jerry-1.0.0-alpha.22-linux-amd64.deb) |
 
 Intel Macs are not built yet.
 

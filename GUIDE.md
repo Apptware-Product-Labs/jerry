@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.21**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.22**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.21`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.22`):
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,12 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.22:
+
+- **Copy a review into a ticket:** **Report → Copy review for a ticket…** gives you the test result, or the questions and assumptions on a rough ticket, ready to paste in Jira, GitHub, GitLab or Linear. No token or connection needed.
+- **GitLab tickets:** connect gitlab.com or your own GitLab server under **Connections**. Jerry reads issues and merge requests, files bugs with their screenshots, and comments on tickets.
+- **Sign in instead of pasting a token:** for Linear and GitLab, choose **Sign in** when you connect. Until Jerry has its own application there, someone on your team registers one first and shares its Application ID; the form shows how. A token still works.
 
 New in alpha.21:
 
@@ -177,4 +183,4 @@ Send feedback to the Jerry channel. If something broke, add the file from **Help
 - Native desktop app testing is macOS only.
 - Database entries are read-only (PostgreSQL, MySQL, SQLite); MySQL has had the least real use.
 - Everything is stored on your computer; to share an app's tests with your team, save it to a folder in a Git repository.
-- Jira, GitHub and Linear filing has been tested against stand-ins, not live accounts yet. Tell us at once if filing or commenting fails.
+- Jira, GitHub, GitLab and Linear filing has been tested against stand-ins, not live accounts yet. Tell us at once if filing or commenting fails.
