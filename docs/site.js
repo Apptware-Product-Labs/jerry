@@ -1,135 +1,191 @@
-// Jerry's website. Nothing here is needed to read the page.
-;(() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)')
-  const $ = (id) => document.getElementById(id)
+// Jerry's site: the hero app window, the screen tour, the step loops and the tile entrances.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const $ = (s, el = document) => el.querySelector(s)
+const $$ = (s, el = document) => [...el.querySelectorAll(s)]
 
-  // Things rise in once, one after another within a section.
-  const shy = [...document.querySelectorAll('[data-reveal]')]
-  for (const el of shy) el.style.setProperty('--d', [...el.parentElement.children].filter((x) => x.hasAttribute('data-reveal')).indexOf(el) % 4)
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
-    shy.forEach((el) => io.observe(el))
-  } else shy.forEach((el) => el.classList.add('is-in'))
+// Tiles rise in once as they enter the view (the first screen rises on load, in CSS).
+const tiles = $$('.tile:not(.hero)')
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target) }
+}, { rootMargin: '0px 0px -8% 0px' })
+tiles.forEach((t) => {
+  const row = tiles.filter((o) => Math.abs(o.offsetTop - t.offsetTop) < 4)
+  t.style.transitionDelay = `${row.indexOf(t) * 70}ms`
+  seen.observe(t)
+})
 
-  // The download for this computer. A phone gets the list instead.
-  const ua = navigator.userAgent
-  const os = /Android|iPhone|iPad|Mobile/i.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? 'phone' : /Win/i.test(ua) ? 'win' : /Linux|X11/i.test(ua) ? 'linux' : 'mac'
-  const name = { mac: 'Mac', win: 'Windows', linux: 'Linux' }[os]
-  const get = document.querySelector('[data-get]')
-  const word = document.querySelector('[data-get-link]')
-  const file = document.querySelector(`[data-os="${os}"]`)
-  if (get && os === 'phone') {
-    get.textContent = 'See the downloads'
-    get.href = '#download'
-    word.href = `${document.querySelector('.get__all a:last-child').href}`
-    word.querySelector('[data-get-what]').textContent = 'Jerry runs on a computer. Opens the downloads for Mac, Windows and Linux.'
-  } else if (get && file) {
-    get.textContent = `Download for ${name}`
-    get.href = word.href = file.href
-    word.querySelector('[data-get-what]').textContent = `Downloads Jerry for ${name}, ${{ mac: 'about 100', win: 'about 130', linux: 'about 140' }[os]} MB. Free.`
-  }
+// Run something only while an element is on screen.
+const whileVisible = (el, on, off) => new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off())).observe(el)
 
-  // Panels that open sideways.
-  const panels = [...document.querySelectorAll('.acc__p')]
-  panels.forEach((p) =>
-    p.querySelector('button').addEventListener('click', () =>
-      panels.forEach((x) => {
-        x.classList.toggle('is-open', x === p)
-        x.querySelector('button').setAttribute('aria-expanded', String(x === p))
-      }),
-    ),
-  )
-
-  // The recording plays only while it is on screen.
-  const film = document.querySelector('.reel video')
-  if (film) {
-    if (calm.matches) film.removeAttribute('autoplay'), film.pause(), (film.controls = true)
-    else if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause()), { threshold: 0.2 }).observe(film)
-  }
-
-  // A small shop with three planted bugs, and the checks that find them by using it.
-  if (!$('shop')) return
-  const PRICE = 12.5
-  const usd = (n) => `$${n.toFixed(2)}`
-  let qty = 1
-  const mine = new Set()
-  let busy = false
-  const spot = (id) => {
-    if (busy || mine.has(id)) return
-    mine.add(id)
-    $('try-score').textContent = mine.size === 3 ? 'You found all 3. Good nose.' : `You have found ${mine.size} of 3.`
-  }
-  const draw = () => {
-    const sub = qty * PRICE
-    const ship = sub > 25 ? 0 : 4 // bug: "from $25.00" should include $25.00
-    $('qty').textContent = qty
-    $('s-sub').textContent = usd(sub)
-    $('s-ship').textContent = ship ? usd(ship) : 'Free'
-    $('s-all').textContent = usd(sub + ship)
-    if (sub === 25) spot('ship')
-  }
-  const set = (n) => {
-    qty = Math.max(0, Math.min(9, n))
-    $('receipt').textContent = 'Your receipt shows up here.'
-    draw()
-  }
-  $('less').addEventListener('click', () => set(qty - 1))
-  $('more').addEventListener('click', () => set(qty + 1))
-  $('buy').addEventListener('click', () => {
-    const ship = qty * PRICE > 25 ? 0 : 4
-    $('receipt').textContent = `Thank you! You paid ${usd(PRICE + ship)}.` // bug: one mug, whatever the quantity; bug: none is accepted
-    if (qty === 0) spot('zero')
-    if (qty > 1) spot('receipt')
-  })
-
-  const read = (id) => $(id).textContent
-  const wait = (ms) => new Promise((r) => setTimeout(r, calm.matches ? 0 : ms))
-  const to = async (n) => {
-    while (qty !== n) $(qty < n ? 'more' : 'less').click(), await wait(170)
-    await wait(350)
-  }
-  const checks = [
-    ['Two mugs cost $25.00', async () => (await to(2), [read('s-sub') === '$25.00', `The cart shows ${read('s-sub')} for 2 mugs.`])],
-    ['Shipping is free from $25.00', async () => (await to(2), [read('s-ship') === 'Free', `At exactly $25.00 the cart still adds ${read('s-ship')}.`])],
-    ['Shipping is free above $25.00', async () => (await to(3), [read('s-ship') === 'Free', `3 mugs, ${read('s-sub')}, shipping ${read('s-ship').toLowerCase()}.`])],
-    ['The receipt matches the cart', async () => {
-      await to(3)
-      $('buy').click()
-      const paid = /\$[\d.]+/.exec(read('receipt'))[0].replace(/\.$/, '')
-      return [paid === read('s-all'), `The cart says ${read('s-all')}, the receipt says ${paid}.`]
-    }],
-    ['An empty order is refused', async () => {
-      await to(0)
-      $('buy').click()
-      return [!/Thank you/.test(read('receipt')), 'With 0 mugs the shop still says “Thank you!” and takes money.']
-    }],
+/* ---------- The hero: Jerry's SHOP-12 run plays over the real window ---------- */
+const live = $('#live')
+if (live) {
+  // The real results of the SHOP-12 session in the screenshot.
+  const RUN = [
+    ['step', 'Read ticket SHOP-12', 'Cart totals and quantity rules'],
+    ['step', 'Opened localhost:4173/shop', 'A real Chrome, signed in as the test user'],
+    ['pass', 'S1: 2 × Trail Mug gives Total $25.00', 'One row, Qty 2, $25.00'],
+    ['pass', 'S3: Quantity 1 equals the unit price', '1 × Trail Mug, Total $12.50'],
+    ['fail', 'S4: API total disagrees with /cart', 'API says 12.5, the page says $25.00'],
+    ['bug', 'Bug drafted: API cart total ignores quantity', 'Steps, screenshots and expected result'],
+    ['pass', 'S11: Same mug added twice gives $25.00', 'Two rows, but the total is right'],
+    ['fail', 'S2: Mixed cart is $49.75, API says 20.75', 'Same root cause, no new bug'],
+    ['fail', 'S5: Add to cart accepts quantity 0', 'An empty line reaches the cart'],
+    ['bug', 'Bug drafted: empty quantity is accepted', 'Ready for you to file'],
+    ['block', 'S9: Checkout total', 'Blocked until the cart control is fixed'],
   ]
-  $('send').addEventListener('click', async () => {
-    if (busy) return
-    busy = true
-    $('send').textContent = 'Jerry is testing…'
-    $('send').setAttribute('aria-disabled', 'true')
-    const rows = [...$('found').children]
-    rows.forEach((li) => ((li.className = 'wait'), (li.firstChild.textContent = 'Planned'), li.querySelector('span')?.remove()))
-    $('shop').classList.add('is-driven')
-    let bad = 0
-    for (const [i, [, run]] of checks.entries()) {
-      const li = rows[i]
-      li.firstChild.textContent = 'Testing'
-      const [ok, note] = await run()
-      if (!ok) bad++
-      li.className = ok ? 'done' : 'bad'
-      li.firstChild.textContent = ok ? 'Passed' : 'Failed'
-      const p = document.createElement('span')
-      p.textContent = note
-      li.lastChild.append(p)
-      await wait(420)
+  const ICON = { pass: '✓', fail: '✕', block: '!', bug: '•', step: '→' }
+  const list = $('#live-list'), count = $('#live-count'), title = $('#live-title'), bar = $('#live-bar')
+  const counts = (r) => r[0] !== 'bug' && r[0] !== 'step'
+  const TOTAL = RUN.filter(counts).length
+  let visible = false
+  whileVisible(live, () => (visible = true), () => (visible = false))
+  const wait = async (ms) => { let t = 0; while (t < ms) { await new Promise((r) => setTimeout(r, 100)); if (visible && !document.hidden) t += 100 } }
+  const layout = () => { let y = 0; [...list.children].reverse().forEach((li) => { li.style.transform = `translateY(${-y}px)`; y += li.offsetHeight }) }
+  const add = ([kind, head, note]) => {
+    const li = document.createElement('li')
+    li.className = `${kind} is-new`
+    li.style.transform = 'translateY(110%)'
+    li.innerHTML = `<i>${ICON[kind]}</i><b></b><span></span>`
+    li.querySelector('b').textContent = head
+    li.querySelector('span').textContent = note
+    list.append(li)
+    while (list.children.length > 4) list.firstElementChild.remove()
+    li.getBoundingClientRect()
+    li.classList.remove('is-new')
+    layout()
+  }
+  const setDone = (n) => { count.textContent = `${n} ${n === 1 ? 'check' : 'checks'}`; bar.style.setProperty('--p', n / TOTAL) }
+  if (reduce) {
+    RUN.slice(-3).forEach(add); setDone(TOTAL); live.classList.add('is-done'); title.textContent = 'Done · 2 bugs drafted'
+  } else {
+    ;(async () => {
+      await wait(1800)
+      for (;;) {
+        list.textContent = ''; setDone(0); live.classList.remove('is-done'); title.textContent = 'Jerry is testing SHOP-12'
+        let n = 0
+        for (const r of RUN) {
+          await wait(counts(r) ? 1700 : 1100)
+          add(r)
+          if (counts(r)) setDone(++n)
+        }
+        await wait(900)
+        live.classList.add('is-done'); title.textContent = 'Done · 2 bugs drafted'
+        await wait(4200)
+      }
+    })()
+  }
+}
+
+/* ---------- The steps: their small loops run only while in view ---------- */
+$$('.step').forEach((s) => whileVisible(s, () => s.classList.add('is-live'), () => s.classList.remove('is-live')))
+
+/* ---------- The tour ---------- */
+const tour = $('.tour')
+const SAY = [
+  ['Every check, with the proof.', 'Passed, failed or blocked, each with the screenshots and the notes behind it.'],
+  ['Bugs worth filing.', 'Severity, steps to reproduce and evidence, filed to Jira, GitHub or Linear when you say.'],
+  ['Keep what worked.', 'Saved tests rerun without the AI, alone or in collections that run in parallel.'],
+  ['Every step on the record.', 'Scrub through what the agent saw, and export it as a video for whoever has to see it.'],
+  ['Secrets the agent never sees.', 'Test accounts and keys stay in the Vault on your Mac and are filled in for it.'],
+  ['Tickets your team would write.', 'Your own template, with a live preview before anything is filed.'],
+]
+const tabs = $$('.tour__tabs button')
+const shots = $$('.frame__screens img')
+const sayEl = $('#tour-say')
+const MS = 6500
+let cur = 0, timer = null, inView = false, hover = false
+const show = (i) => {
+  cur = i
+  tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); const bar = t.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '' })
+  shots.forEach((s, j) => s.classList.toggle('is-on', j === i))
+  sayEl.innerHTML = `<b></b> <span class="dim"></span>`
+  sayEl.querySelector('b').textContent = SAY[i][0]
+  sayEl.querySelector('span').textContent = SAY[i][1]
+  schedule()
+}
+const schedule = () => {
+  clearTimeout(timer)
+  const run = inView && !hover && !reduce
+  tour.classList.toggle('is-paused', !run)
+  if (run) timer = setTimeout(() => show((cur + 1) % tabs.length), MS)
+}
+tour.style.setProperty('--tour-ms', `${MS}ms`)
+tabs.forEach((t, i) => t.addEventListener('click', () => { show(i) }))
+$('.tour__tabs').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+  const i = (cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length
+  show(i); tabs[i].focus()
+})
+const frame = $('.frame')
+frame.addEventListener('mouseenter', () => { hover = true; schedule() })
+frame.addEventListener('mouseleave', () => { hover = false; schedule() })
+whileVisible(frame, () => { inView = true; schedule() }, () => { inView = false; schedule() })
+// Warm the other screens once the page has settled, so switching never shows a blank.
+addEventListener('load', () => setTimeout(() => shots.forEach((s) => { s.loading = 'eager' }), 1200))
+
+// The screen frame tips back and settles flat as it scrolls into view.
+if (!reduce) {
+  const stageEl = $('#tour-stage')
+  const tilt = () => {
+    const r = stageEl.getBoundingClientRect()
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)))
+    frame.style.setProperty('--tilt', ((1 - p) * 16).toFixed(2))
+  }
+  addEventListener('scroll', () => requestAnimationFrame(tilt), { passive: true })
+  tilt()
+}
+
+/* ---------- The hero's typed line and pointer light ---------- */
+const typed = $('#typed')
+const ASKS = ['verify ticket SHOP-12', 'check the coupon at checkout', 'sign up with a new account', 'test the API behind the cart', 'find what broke in this release']
+if (!reduce && typed) {
+  let a = 0
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+  ;(async () => {
+    await wait(2600)
+    for (;;) {
+      const text = ASKS[a]
+      for (let i = text.length; i >= 0; i--) { typed.textContent = text.slice(0, i); await wait(22) }
+      a = (a + 1) % ASKS.length
+      const next = ASKS[a]
+      await wait(260)
+      for (let i = 1; i <= next.length; i++) { typed.textContent = next.slice(0, i); await wait(42 + Math.random() * 40) }
+      await wait(2600)
     }
-    $('shop').classList.remove('is-driven')
-    $('try-score').textContent = `Jerry found ${bad} of 3. You found ${mine.size}.`
-    $('send').textContent = 'Send him again'
-    $('send').removeAttribute('aria-disabled')
-    busy = false
+  })()
+}
+const hero = $('#hero')
+if (!reduce && hero && matchMedia('(pointer: fine)').matches) {
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect()
+    hero.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    hero.style.setProperty('--my', `${e.clientY - r.top}px`)
   })
-  draw()
-})()
+}
+
+/* ---------- FAQ: answers slide open and closed ---------- */
+$$('.faq details').forEach((d) => {
+  const summary = d.querySelector('summary')
+  const body = d.querySelector('p')
+  let anim = null
+  summary.addEventListener('click', (e) => {
+    if (reduce) return
+    e.preventDefault()
+    anim?.cancel()
+    const opening = !d.open || d.classList.contains('is-closing')
+    const from = d.offsetHeight
+    if (opening) { d.classList.remove('is-closing'); d.open = true }
+    const to = opening ? d.offsetHeight : summary.offsetHeight + (d.offsetHeight - d.clientHeight)
+    d.classList.toggle('is-closing', !opening)
+    d.style.overflow = 'hidden'
+    anim = d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 380, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' })
+    body.animate({ opacity: opening ? [0, 1] : [1, 0], transform: opening ? ['translateY(-6px)', 'none'] : ['none', 'translateY(-6px)'] }, { duration: opening ? 380 : 220, easing: 'ease-out', fill: 'both' })
+    anim.onfinish = () => {
+      if (!opening) d.open = false
+      d.classList.remove('is-closing')
+      d.style.overflow = ''
+      anim = null
+    }
+  })
+})
