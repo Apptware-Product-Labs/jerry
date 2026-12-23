@@ -81,59 +81,61 @@ if (live) {
 $$('.step').forEach((s) => whileVisible(s, () => s.classList.add('is-live'), () => s.classList.remove('is-live')))
 
 /* ---------- The tour ---------- */
-const tour = $('.tour')
-const SAY = [
-  ['Every check, with the proof.', 'Passed, failed or blocked, each with the screenshots and the notes behind it.'],
-  ['Bugs worth filing.', 'Severity, steps to reproduce and evidence, filed to Jira, GitHub or Linear when you say.'],
-  ['Keep what worked.', 'Saved tests rerun without the AI, alone or in collections that run in parallel.'],
-  ['Every step on the record.', 'Scrub through what the agent saw, and export it as a video for whoever has to see it.'],
-  ['Secrets the agent never sees.', 'Test accounts and keys stay in the Vault on your Mac and are filled in for it.'],
-  ['Tickets your team would write.', 'Your own template, with a live preview before anything is filed.'],
-]
-const tabs = $$('.tour__tabs button')
-const shots = $$('.frame__screens img')
-const sayEl = $('#tour-say')
-const MS = 6500
-let cur = 0, timer = null, inView = false, hover = false
-const show = (i) => {
-  cur = i
-  tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); const bar = t.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '' })
-  shots.forEach((s, j) => s.classList.toggle('is-on', j === i))
-  sayEl.innerHTML = `<b></b> <span class="dim"></span>`
-  sayEl.querySelector('b').textContent = SAY[i][0]
-  sayEl.querySelector('span').textContent = SAY[i][1]
-  schedule()
-}
-const schedule = () => {
-  clearTimeout(timer)
-  const run = inView && !hover && !reduce
-  tour.classList.toggle('is-paused', !run)
-  if (run) timer = setTimeout(() => show((cur + 1) % tabs.length), MS)
-}
-tour.style.setProperty('--tour-ms', `${MS}ms`)
-tabs.forEach((t, i) => t.addEventListener('click', () => { show(i) }))
-$('.tour__tabs').addEventListener('keydown', (e) => {
-  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-  const i = (cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length
-  show(i); tabs[i].focus()
-})
-const frame = $('.frame')
-frame.addEventListener('mouseenter', () => { hover = true; schedule() })
-frame.addEventListener('mouseleave', () => { hover = false; schedule() })
-whileVisible(frame, () => { inView = true; schedule() }, () => { inView = false; schedule() })
-// Warm the other screens once the page has settled, so switching never shows a blank.
-addEventListener('load', () => setTimeout(() => shots.forEach((s) => { s.loading = 'eager' }), 1200))
-
-// The screen frame tips back and settles flat as it scrolls into view.
-if (!reduce) {
-  const stageEl = $('#tour-stage')
-  const tilt = () => {
-    const r = stageEl.getBoundingClientRect()
-    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)))
-    frame.style.setProperty('--tilt', ((1 - p) * 16).toFixed(2))
+if ($('.tour')) {
+  const tour = $('.tour')
+  const SAY = [
+    ['Every check, with the proof.', 'Passed, failed or blocked, each with the screenshots and the notes behind it.'],
+    ['Bugs worth filing.', 'Severity, steps to reproduce and evidence, filed to Jira, GitHub, GitLab or Linear when you say.'],
+    ['Keep what worked.', 'Saved tests rerun without the AI, alone or in collections that run in parallel.'],
+    ['Every step on the record.', 'Scrub through what the agent saw, and export it as a video for whoever has to see it.'],
+    ['Secrets the agent never sees.', 'Test accounts and keys stay in the Vault on your computer and are filled in for it.'],
+    ['Tickets your team would write.', 'Your own template, with a live preview before anything is filed.'],
+  ]
+  const tabs = $$('.tour__tabs button')
+  const shots = $$('.frame__screens img')
+  const sayEl = $('#tour-say')
+  const MS = 6500
+  let cur = 0, timer = null, inView = false, hover = false
+  const show = (i) => {
+    cur = i
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); const bar = t.querySelector('i'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '' })
+    shots.forEach((s, j) => s.classList.toggle('is-on', j === i))
+    sayEl.innerHTML = `<b></b> <span class="dim"></span>`
+    sayEl.querySelector('b').textContent = SAY[i][0]
+    sayEl.querySelector('span').textContent = SAY[i][1]
+    schedule()
   }
-  addEventListener('scroll', () => requestAnimationFrame(tilt), { passive: true })
-  tilt()
+  const schedule = () => {
+    clearTimeout(timer)
+    const run = inView && !hover && !reduce
+    tour.classList.toggle('is-paused', !run)
+    if (run) timer = setTimeout(() => show((cur + 1) % tabs.length), MS)
+  }
+  tour.style.setProperty('--tour-ms', `${MS}ms`)
+  tabs.forEach((t, i) => t.addEventListener('click', () => { show(i) }))
+  $('.tour__tabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    const i = (cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length
+    show(i); tabs[i].focus()
+  })
+  const frame = $('.frame')
+  frame.addEventListener('mouseenter', () => { hover = true; schedule() })
+  frame.addEventListener('mouseleave', () => { hover = false; schedule() })
+  whileVisible(frame, () => { inView = true; schedule() }, () => { inView = false; schedule() })
+  // Warm the other screens once the page has settled, so switching never shows a blank.
+  addEventListener('load', () => setTimeout(() => shots.forEach((s) => { s.loading = 'eager' }), 1200))
+
+  // The screen frame tips back and settles flat as it scrolls into view.
+  if (!reduce) {
+    const stageEl = $('#tour-stage')
+    const tilt = () => {
+      const r = stageEl.getBoundingClientRect()
+      const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)))
+      frame.style.setProperty('--tilt', ((1 - p) * 16).toFixed(2))
+    }
+    addEventListener('scroll', () => requestAnimationFrame(tilt), { passive: true })
+    tilt()
+  }
 }
 
 /* ---------- The hero's typed line and pointer light ---------- */
@@ -189,3 +191,21 @@ $$('.faq details').forEach((d) => {
     }
   })
 })
+
+/* ---------- Download: offer the visitor's own system ---------- */
+const ua = navigator.userAgent
+const phone = /iPhone|iPad|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+const file = /Windows/.test(ua) ? ['Windows', '.exe'] : /Linux|X11/.test(ua) ? ['Linux', '.AppImage'] : null
+$$('[data-get]').forEach((a) => {
+  if (phone) {
+    a.href = a.closest('.cta') ? 'https://github.com/Apptware-Product-Labs/jerry/releases' : '#download'
+    $('span', a).textContent = 'See the downloads'
+  } else if (file) {
+    a.href = $(`.cta .hero__meta a[href$="${file[1]}"]`).href
+    $('span', a).textContent = `Download for ${file[0]}`
+  }
+})
+
+/* ---------- The recording plays only while it is on screen ---------- */
+const film = $('.reel video')
+if (film && !reduce) whileVisible(film, () => film.play().catch(() => {}), () => film.pause())
