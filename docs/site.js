@@ -195,15 +195,15 @@ $$('.faq details').forEach((d) => {
 /* ---------- Download: offer the visitor's own system ---------- */
 const ua = navigator.userAgent
 const phone = /iPhone|iPad|Android/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
-const file = /Windows/.test(ua) ? ['Windows', '.exe'] : /Linux|X11/.test(ua) ? ['Linux', '.AppImage'] : null
+const os = phone ? null : /Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) ? 'linux' : /Macintosh/.test(ua) ? 'mac' : null
+const mine = os && $(`.get[data-os="${os}"]`)
+if (mine) {
+  mine.classList.add('is-mine')
+  $('.pill', mine).classList.add('pill--light')
+}
 $$('[data-get]').forEach((a) => {
-  if (phone) {
-    a.href = a.closest('.cta') ? 'https://github.com/Apptware-Product-Labs/jerry/releases' : '#download'
-    $('span', a).textContent = 'See the downloads'
-  } else if (file) {
-    a.href = $(`.cta .hero__meta a[href$="${file[1]}"]`).href
-    $('span', a).textContent = `Download for ${file[0]}`
-  }
+  a.href = mine ? $('.pill', mine).href : '#download'
+  $('span', a).textContent = mine ? `Download for ${$('h3', mine).textContent}` : 'See the downloads'
 })
 
 /* ---------- The recording plays only while it is on screen ---------- */

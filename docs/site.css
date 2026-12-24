@@ -1,6 +1,7 @@
 /* Jerry's site: dark tiles on a near-black page, one quiet sans, two inks (white and dim), navy and gold only in the stages. */
 @font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
+  color-scheme: dark;
   --page: #050506;
   --tile: #131316;
   --tile-2: #1a1a1e;
@@ -294,7 +295,20 @@ ul, ol { padding: 0; list-style: none; }
 .cta > img { width: 88px; height: 88px; margin-bottom: 28px; border-radius: 20px; }
 .cta h2 { font-weight: 400; font-size: clamp(28px, 2.6vw, 38px); letter-spacing: -0.035em; line-height: 1.1; }
 .cta > p.dim { margin-top: 12px; max-width: 42ch; font-size: 17px; }
-.cta .hero__actions { justify-content: center; }
+.os { width: 18px; height: 18px; fill: currentColor; }
+.hero__os { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 24px; font-size: 14px; color: rgba(236, 236, 233, 0.62); }
+.hero__os a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; }
+.hero__os a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gets { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); width: 100%; max-width: 860px; margin-top: 40px; }
+.get { display: flex; flex-direction: column; align-items: center; padding: 34px 20px 26px; border-radius: var(--r); background: var(--tile-2); }
+.get.is-mine { background: #26262c; }
+.get .os { width: 44px; height: 44px; }
+.get h3 { margin-top: 18px; font-weight: 500; font-size: 20px; letter-spacing: -0.02em; }
+.get p { margin-top: 4px; font-size: 14px; color: #a5a5aa; }
+.get .pill { margin-top: 22px; min-width: 132px; justify-content: center; }
+.get small { margin-top: 12px; font-size: 13px; color: #a5a5aa; }
+.get small a { color: var(--ink); text-underline-offset: 3px; }
+.cta__say { margin-top: 14px; font-size: 14px; text-underline-offset: 4px; }
 
 /* Footer */
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 22px calc(var(--gap) + 20px) 30px; font-size: 13px; color: var(--dim); }
@@ -338,6 +352,8 @@ ul, ol { padding: 0; list-style: none; }
 
 /* Phone */
 @media (max-width: 700px) {
+  .gets { grid-template-columns: 1fr; max-width: 360px; }
+  .hero__os span { width: 100%; }
   :root { --pad: 24px; }
   .nav { padding: 0 18px; }
   .nav__links a:not(.pill) { display: none; }
