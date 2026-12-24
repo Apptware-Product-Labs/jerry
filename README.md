@@ -42,13 +42,13 @@ Screenshots of Jerry testing a demo shop.
 
 ## Download
 
-**[Latest build: 1.0.0-alpha.23 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.23)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
+**[Latest build: 1.0.0-alpha.24 →](https://github.com/Apptware-Product-Labs/jerry/releases/tag/v1.0.0-alpha.24)** (all builds: [Releases](https://github.com/Apptware-Product-Labs/jerry/releases))
 
 | Your computer | Download |
 |---|---|
-| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.23-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.23/Jerry-1.0.0-alpha.23-arm64.dmg) |
-| Windows 10 or 11, 64-bit | [Jerry-1.0.0-alpha.23-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.23/Jerry-1.0.0-alpha.23-win-x64.exe) |
-| Linux, 64-bit | [Jerry-1.0.0-alpha.23-linux-x86_64.AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.23/Jerry-1.0.0-alpha.23-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.23/Jerry-1.0.0-alpha.23-linux-amd64.deb) |
+| Mac with Apple silicon (M1 or later) | [Jerry-1.0.0-alpha.24-arm64.dmg](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.24/Jerry-1.0.0-alpha.24-arm64.dmg) |
+| Windows 10 or 11, 64-bit | [Jerry-1.0.0-alpha.24-win-x64.exe](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.24/Jerry-1.0.0-alpha.24-win-x64.exe) |
+| Linux, 64-bit | [Jerry-1.0.0-alpha.24-linux-x86_64.AppImage](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.24/Jerry-1.0.0-alpha.24-linux-x86_64.AppImage) or [.deb for Debian and Ubuntu](https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.24/Jerry-1.0.0-alpha.24-linux-amd64.deb) |
 
 Intel Macs are not built yet.
 

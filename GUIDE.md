@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.23**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.24**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.23`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.24`):
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,17 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.24:
+
+**If your team shares tests through a folder, update everyone at the same time.** Older versions remove saved Playwright tests from the shared folder.
+
+- **Jerry asks more often, on purpose:** in every mode, he now asks before running a command, changing a file, opening a file outside your app's folders or fetching another website. In a parallel run, where nobody is watching, he refuses instead. This is for Claude sessions. Codex can't change files, but it can still read them without asking.
+- **Tokens stay out of shared folders:** if a GitHub, Jira, Linear, GitLab, Figma or similar token is typed into a test, Jerry won't write that file and tells you why. Save it under **Test data** and use its name.
+- **Saved Playwright tests reach your teammates:** before, they were lost on the way. The first time, you see a teammate's code and allow it before it runs on your computer.
+- **Changed addresses need your OK:** when the shared folder adds or changes an environment, Jerry won't use saved logins there until you confirm the address in **App settings**.
+- **PostgreSQL over TLS checks the server's certificate:** if your test database uses its own certificate, tick **Accept a certificate that can't be verified** on its entry.
+- **Newer AI:** the latest Claude Code and Codex, with Opus 5.6 and Sonnet 5.6 in the model menu. The first session downloads the new version once.
 
 New in alpha.23:
 

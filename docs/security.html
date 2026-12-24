@@ -60,16 +60,17 @@
 
 <section class="tile span-all doc__s"><h2>What the agent may do alone</h2><div class="doc__b">
 <div class="table"><table>
-<thead><tr><th scope="col">Action</th><th scope="col">In the default mode, “Check with me”</th></tr></thead>
+<thead><tr><th scope="col">Action</th><th scope="col">In every mode</th></tr></thead>
 <tbody>
-<tr><th scope="row">Browse and test your app</th><td>Yes, after you approve the plan for a ticket</td></tr>
+<tr><th scope="row">Browse and test your app</th><td>Yes. In “Check with me”, after you approve the plan for a ticket</td></tr>
 <tr><th scope="row">Orders, deletions, sending email in the app</th><td>It is told to ask you first</td></tr>
 <tr><th scope="row">Use a saved secret on production</th><td>Never without your approval</td></tr>
 <tr><th scope="row">File a bug or comment on a ticket</th><td>Never. Only you can.</td></tr>
-<tr><th scope="row">Read files</th><td>Yes. It is pointed at the code folders you connect, but it can open other files your user account can open.</td></tr>
-<tr><th scope="row">Run a command or change a file</th><td>Claude Code asks first. Codex may run read-only commands and can’t change files.</td></tr>
+<tr><th scope="row">Read files</th><td>In the code folders you connect. Claude Code asks before opening any other file. Codex doesn’t ask, and can open other files your user account can open.</td></tr>
+<tr><th scope="row">Run a command or change a file</th><td>Claude Code asks first, and is refused in parallel runs, where nobody is watching. Codex may run read-only commands and can’t change files.</td></tr>
 </tbody></table></div>
-<p>“On its own” mode runs commands without asking. Use it only on test environments. Other agent CLIs you add follow their own permission rules as well.</p>
+<p>A connected repository’s own Claude hooks and tool servers don’t run. A teammate’s Playwright test runs only after you have seen its code, and saved secrets aren’t sent to an address the shared folder added or changed until you confirm it.</p>
+<p>Other agent CLIs you add follow their own permission rules as well. The test browser can follow links to other sites, so use test environments and test accounts.</p>
 </div></section>
 
 <section class="tile span-all doc__s"><h2>What isn’t done yet</h2><div class="doc__b">
