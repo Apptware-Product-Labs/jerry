@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.24**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.25**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.24`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.25`):
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,15 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.25:
+
+**If your team shares tests through a folder, update everyone at the same time.** Older versions drop the new parts of a ticket template when they save the folder.
+
+- **Your own ticket format:** under **Templates → Tickets → Use your own format**, give Jerry a `SKILL.md`, a template or a comment you wrote. He reads it as text, runs nothing in it, and drafts a template for you to review.
+- **Screenshots where you want them:** pick which ones go on the ticket. Each goes with its check, in a table cell if your format has one.
+- **One comment per ticket:** after a retest, **Report → Comment on …** updates the earlier comment and keeps the earlier result as a line. You can still add a new comment.
+- **Database checks on the ticket:** with a test database under **Test data**, Jerry looks up what the app saved and compares it himself. A check the database contradicts can't pass.
 
 New in alpha.24:
 
