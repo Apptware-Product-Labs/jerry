@@ -205,6 +205,19 @@ $$('[data-get]').forEach((a) => {
   a.href = mine ? $('.pill', mine).href : '#download'
   $('span', a).textContent = mine ? `Download for ${$('h3', mine).textContent}` : 'See the downloads'
 })
+// Chrome and Edge say which chip a Mac has (Safari and Firefox don't): don't offer an Intel Mac a file it can't open.
+if (os === 'mac') {
+  navigator.userAgentData?.getHighEntropyValues?.(['architecture']).then(({ architecture }) => {
+    if (architecture !== 'x86') return
+    mine.classList.replace('is-mine', 'is-intel')
+    $('.pill', mine).classList.remove('pill--light')
+    $('.get__not', mine).textContent = 'Your Mac has an Intel chip, so Jerry can’t run on it yet'
+    $$('[data-get]').forEach((a) => {
+      a.href = '#download'
+      $('span', a).textContent = 'See the downloads'
+    })
+  }).catch(() => {})
+}
 
 /* ---------- The recording plays only while it is on screen ---------- */
 const film = $('.reel video')

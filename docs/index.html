@@ -163,7 +163,7 @@
     <h2 id="faq-title">Before you download</h2>
     <div class="faq__list">
       <details><summary>Is it free?</summary><p>The alpha is. You bring your own AI: sign in with a Claude or ChatGPT subscription, or add an API key.</p></details>
-      <details><summary>Which computers?</summary><p>Jerry is for Macs with Apple silicon (M1 or later), 64-bit Windows 10 and 11, and 64-bit Linux (an AppImage, or a .deb for Debian and Ubuntu).</p></details>
+      <details><summary>Which computers?</summary><p>Jerry is for Macs with Apple silicon (M1 or later), 64-bit Windows 10 and 11, and 64-bit Linux (an AppImage, or a .deb for Debian and Ubuntu). Older Macs with an Intel chip can’t run it yet. To check yours, open the Apple menu and choose About This Mac: it should say Apple M1 or later.</p></details>
       <details><summary>Why does my Mac warn me?</summary><p>The build is not signed yet. Drag Jerry to Applications, then click Open Anyway in System Settings → Privacy &amp; Security, or run the one command in <a href="https://github.com/Apptware-Product-Labs/jerry#install">the install notes</a>.</p></details>
       <details><summary>Where does my data go?</summary><p>Projects, tests and the Vault stay on your computer. What the agent reads on the page goes to the AI provider you chose, so test with test accounts and test data. The <a href="security.html">security page</a> lists everything.</p></details>
       <details><summary>Does it file bugs by itself?</summary><p>Never. It drafts them with steps and screenshots; you read them and click File.</p></details>
@@ -184,6 +184,7 @@
         <p>Apple silicon (M1 or later)</p>
         <a class="pill" href="https://github.com/Apptware-Product-Labs/jerry/releases/download/v1.0.0-alpha.23/Jerry-1.0.0-alpha.23-arm64.dmg" aria-label="Download Jerry for Mac">Download</a>
         <small>.dmg, 103 MB</small>
+        <small class="get__not">Doesn’t run on Intel Macs yet</small>
       </li>
       <li class="get" data-os="win">
         <svg class="os" viewBox="0 0 24 24" aria-hidden="true"><use href="#os-win"/></svg>

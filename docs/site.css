@@ -308,6 +308,8 @@ ul, ol { padding: 0; list-style: none; }
 .get .pill { margin-top: 22px; min-width: 132px; justify-content: center; }
 .get small { margin-top: 12px; font-size: 13px; color: #a5a5aa; }
 .get small a { color: var(--ink); text-underline-offset: 3px; }
+.get .get__not { margin-top: 6px; }
+.get.is-intel .get__not { color: var(--wait); }
 .cta__say { margin-top: 14px; font-size: 14px; text-underline-offset: 4px; }
 
 /* Footer */
