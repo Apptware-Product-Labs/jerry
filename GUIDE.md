@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.25**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.26**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.25`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.26`):
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,13 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.26:
+
+- **A second opinion on every verdict:** after a session, a fresh AI looks only at the requirement and the evidence. If it disagrees with a pass, the check waits under **Checks** for you to choose **It passed** or **It failed**. It uses some of your account's tokens; switch it off, or pick another account for it, under **Settings → Second opinion**.
+- **Tests proven to catch the bug:** when a Playwright test passes, choose **Prove it**. Jerry runs it again with one thing broken at a time, such as a button that does nothing or a save the server refuses, and shows which breaks the test notices. Each run repeats the test's steps, so use a test environment; Jerry refuses on production. In the list, a kept test says **proven** or **can miss a bug**.
+- **Jerry tries things together:** before he passes something, he checks it with what could break it, such as searching for an item after renaming it, or looking at a page as another person. The check's notes say what he tried, or **Checked by itself only.** Sessions take a little longer.
+- **Fixed:** Jerry no longer waits forever for a page that never finishes loading or never answers.
 
 New in alpha.25:
 
