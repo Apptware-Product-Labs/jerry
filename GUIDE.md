@@ -1,10 +1,10 @@
 # Trying Jerry: a guide for QA
 
-This is an early build (**1.0.0-alpha.26**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
+This is an early build (**1.0.0-alpha.27**). Please use it on real testing work and tell us what helped, what got in the way and what broke.
 
 ## Get the installer
 
-Download the file for your computer from the release page (Releases, `v1.0.0-alpha.26`):
+Download the file for your computer from the release page (Releases, `v1.0.0-alpha.27`):
 
 | Computer | File |
 |---|---|
@@ -44,6 +44,12 @@ Use test accounts and test data only. Don't point Jerry at production data you a
 - **Make a Playwright test:** after a session, **Make a Playwright test** turns its steps into a Playwright test Jerry runs to prove it. A failed run keeps a trace you can open.
 - **Regression:** when a session ends, **Save as a suite** keeps its checks as test cases in a suite (a named set you run together). Rerun the suite in one click, in parallel, after the next change.
 - **Report:** **Report** exports a QA execution report (PDF, HTML or Markdown) with evidence and the environment.
+
+New in alpha.27:
+
+- **Jerry asks before leaving your app's sites:** when a link, a form or the agent itself is about to open another site, you see the full address and choose **Allow for this session**, **Always for this app** or **Decline**. If your app signs in or takes payment on another site, choose **Always for this app** once, or list the site in the app's settings under **Other sites Jerry may open**. Suites that run at the same time ask once for all their tests.
+- **See how the whole team's testing goes:** the new **Team** page shows the pass rate, each suite's last run, tests that keep changing their result, open bugs and who tested. It needs the app saved to a folder in your team's Git repository.
+- **Your results are shared only if you say so:** choose **Share my results**, with or without your name, and see an example of the file first. Screenshots, page content, titles, addresses and logins are never in it. **Send** and **Get latest** use your own Git.
 
 New in alpha.26:
 
