@@ -41,6 +41,7 @@
 <tr><th scope="row">Your AI provider</th><td>Your instructions, the text of the pages and tickets the agent reads, screenshots it looks at, and code it opens</td><td>During a session. Their terms and retention apply.</td></tr>
 <tr><th scope="row">Your own app</th><td>The clicks, typing and API calls of a test, including the test account’s password</td><td>During a session or a run</td></tr>
 <tr><th scope="row">Jira, GitHub, GitLab, Linear, Figma, email</th><td>Requests to read what you point Jerry at, and the bugs or comments you send</td><td>Only if you connect them. Writing always takes your click.</td></tr>
+<tr><th scope="row">Your team’s Git repository</th><td>Test cases and suites you save to its folder. If you share results: verdicts, bug severities, ticket numbers and, if you choose, your name. Never page content, screenshots, web addresses or logins</td><td>Only if you use a team folder. Sharing results is off at first.</td></tr>
 <tr><th scope="row">GitHub</th><td>A request for the newest version number</td><td>After start and once a day</td></tr>
 <tr><th scope="row">npm</th><td>The Claude Code or Codex engine, checked before use, and version checks</td><td>First use, then when you update</td></tr>
 <tr><th scope="row">Your phone</th><td>The live view and questions of a session, over your own network</td><td>Only if you turn on the phone view. It is off at first.</td></tr>
@@ -63,6 +64,7 @@
 <thead><tr><th scope="col">Action</th><th scope="col">In every mode</th></tr></thead>
 <tbody>
 <tr><th scope="row">Browse and test your app</th><td>Yes. In “Check with me”, after you approve the plan for a ticket</td></tr>
+<tr><th scope="row">Open a site outside your app</th><td>Jerry shows you the address and asks first, once per site. You can allow sites your app needs, such as a sign-in page.</td></tr>
 <tr><th scope="row">Orders, deletions, sending email in the app</th><td>It is told to ask you first</td></tr>
 <tr><th scope="row">Use a saved secret on production</th><td>Never without your approval</td></tr>
 <tr><th scope="row">File a bug or comment on a ticket</th><td>Never. Only you can.</td></tr>
@@ -70,7 +72,7 @@
 <tr><th scope="row">Run a command or change a file</th><td>Claude Code asks first, and is refused in parallel runs, where nobody is watching. Codex may run read-only commands and can’t change files.</td></tr>
 </tbody></table></div>
 <p>A connected repository’s own Claude hooks and tool servers don’t run. A teammate’s Playwright test runs only after you have seen its code, and saved secrets aren’t sent to an address the shared folder added or changed until you confirm it.</p>
-<p>Other agent CLIs you add follow their own permission rules as well. The test browser can follow links to other sites, so use test environments and test accounts.</p>
+<p>Other agent CLIs you add follow their own permission rules as well. The question about other sites covers the test browser and API requests, not the agent’s own web search. A page can still send data to services it already uses, so use test environments and test accounts.</p>
 </div></section>
 
 <section class="tile span-all doc__s"><h2>What isn’t done yet</h2><div class="doc__b">
